@@ -59,6 +59,15 @@
       "bytes": 1253441,
       "kind": "dictionary",
       "release": "3.6.2+20261215195728"
+    },
+    {
+      "filename": "kradfile",
+      "url": "https://raw.githubusercontent.com/bagustris/kanji-data/af4665517f8831abdafdab7c20b77c455cfa61f9/radicals/kradfile",
+      "sha256": "9abd9cec44a7197a126a0e4c819e331c34e2490b5a9fa3ab290c7340ca98e8a7",
+      "bytes": 145609,
+      "kind": "dictionary_components",
+      "source": "EDRDG KRADFILE by Michael Raine, James Breen and EDRDG",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "repository_tree": "4b86ec3ad6f0677c32b0a614f29b294596855b4f",

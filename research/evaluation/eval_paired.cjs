@@ -2,7 +2,8 @@ const fs=require('node:fs'),E=require('../../docs/engine.js');
 const D=JSON.parse(fs.readFileSync('../docs/model.json')),O=JSON.parse(fs.readFileSync('../docs/orthography.json'));
 const input=JSON.parse(fs.readFileSync(process.env.SAMPLE_FILE||'evaluation/paired_private.json'));
 const outputPath=process.env.RESULT_FILE||'data/derived/paired_benchmark.json';
-const prepared=E.prepare(D,O);
+const manifest=JSON.parse(fs.readFileSync('../docs/data/manifest.json'));const parts=JSON.parse(require('node:zlib').gunzipSync(Buffer.concat(manifest.kanji_parts.map(p=>fs.readFileSync('../docs/'+p)))));
+const prepared=E.prepare(D,O,parts);
 const era=y=>y<1970?'pre1970':y<2000?Math.floor(y/10)*10+'s':y<2010?y<2005?'2000a':'2000b':y<2020?y<2015?'2010a':'2010b':'2020s';
 const contexts=new Map();for(const [y,g,n,c,freq,f] of input){const k=era(y)+'|'+g;if(!contexts.has(k))contexts.set(k,[]);contexts.get(k).push({n,c,freq,f:{...E.features(n),...f}})}
 const scores={five:{total:0,top1:0,top5:0,rareTotal:0,rareTop1:0,rareTop5:0},eight:{total:0,top1:0,top5:0,rareTotal:0,rareTop1:0,rareTop5:0},eleven:{total:0,top1:0,top5:0,rareTotal:0,rareTop1:0,rareTop5:0}};

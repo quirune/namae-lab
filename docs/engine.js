@@ -1,152 +1,126 @@
 // Public release model. The data is CC BY-SA 4.0; this engine has no external requests.
 const NameEngine=(()=>{
   // Global phonetic traits only: no question returns a character or its row/vowel by position.
-  const vowels=['あかさたなはまやらわがざだばぱぁゃゎ','いきしちにひみりぎじぢびぴぃ','うくすつぬふむゆるぐずづぶぷぅゅゔ','えけせてねへめれげぜでべぺぇ','おこそとのほもよろをごぞどぼぽぉょ'];
-  const exact=new Set();const yn=x=>x?'ある':'ない';
+  // Only objectively visible features; no reading a vowel chart, counting strokes or
+  // analysing the movement of the mouth. Group matches are independent of position.
+  const yn=x=>x?'ある':'ない';
+  const shapeGroups=[
+    'あおぬめむみ',
+    'なはほまよす',
+    'ねれわるろの',
+    'しつてひへくん',
+    'いりこにたけ',
+    'きさちせら',
+    'うえかとそふ',
+    'やゆを'
+  ];
+  const visualGroups=[
+    ['輪っかのある形','あおぬねのはほまむめよるわすなみゆを'],
+    ['細く長い形','いけしにりれわ'],
+    ['横線が目立つ形','きこさせちたにほまよ'],
+    ['カーブが目立つ形','しつてひふのるろん'],
+    ['折れ曲がる形','えくそてへろ'],
+    ['小さな線が離れている形','うえおかきさたなふら']
+  ];
+  const wordGroups=[
+    ['季節・時間',['はる','なつ','あき','ふゆ','あさ','ゆう']],
+    ['空・天気',['そら','はれ','ゆき','あめ','かぜ','ひかり','ほし','つき']],
+    ['草花・木の実',['はな','さくら','もも','ゆり','あおい','かえで','くるみ']],
+    ['海・山・川',['うみ','なみ','かわ','みず','しお','みなと','りく','やま']],
+    ['色',['あお','あか','しろ','くろ','みどり']],
+    ['気持ち・願い',['あい','ゆめ','こころ','のぞみ','きぼう','まこと','みらい','みのり']]
+  ];
+  const plain=n=>n.normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[ぁぃぅぇぉゃゅょゎっゕゖ]/g,c=>({'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ','っ':'つ','ゕ':'か','ゖ':'け'})[c]).normalize('NFC');
+  const bitmask=xs=>xs.reduce((m,b,i)=>m+(b?2**i:0),0);
   function features(n){
-    const chars=[...n],moras=chars.filter(c=>!/[ぁぃぅぇぉゃゅょゎゕゖ]/.test(c));
-    const v=[];for(const c of chars){
-       const index=vowels.findIndex(x=>x.includes(c));
-       if(/[ゃゅょぁぃぅぇぉゎ]/.test(c)&&index>=0&&v.length)v[v.length-1]=index;
-       else if(c==='ー'&&v.length)v.push(v.at(-1));else if(index>=0)v.push(index);
-    }
-    const a=v.filter(x=>x===0||x===4).length, other=v.length-a, dv=new Set(v).size;
-    const voiced=/[がぎぐげござじずぜぞだぢづでどばびぶべぼゔ]/.test(n), semi=/[ぱぴぷぺぽ]/.test(n);
-    const special=[/ん/.test(n),/っ/.test(n),/[ゃゅょぁぃぅぇぉゎ]/.test(n),/ー/.test(n)];const count=special.filter(Boolean).length;
-    const repeats=chars.length-new Set(chars).size;
-    const repeatVowel=v.some((x,i)=>v.indexOf(x)!==i);
-    let longSound=/ー/.test(n),previousVowel=null;for(const c of chars){const x=vowels.findIndex(group=>group.includes(c));if(/[あいうえお]/.test(c)&&previousVowel!==null&&(x===previousVowel||previousVowel===4&&x===2||previousVowel===3&&x===1))longSound=true;previousVowel=x<0?null:x;}
-    const bitmask=xs=>xs.reduce((m,b,i)=>m+(b?2**i:0),0);
-    const soundFlags=[voiced,semi,special[0],special[1],special[2],longSound,repeats>0];
-    // Broad acoustic groups, not a separate row/column for any character.
-    const toneFlags=[
-      /[かきくけこがぎぐげごたちつてとだぢづでど]/.test(n),
-      /[さしすせそざじずぜぞはひふへほばびぶべぼぱぴぷぺぽ]/.test(n),
-      /[なにぬねのまみむめもん]/.test(n),
-      /[らりるれろやゆよわをゃゅょ]/.test(n),
-      /[あいうえお]/.test(n)
-    ];
-    const shapeFlags=[
-      /[かきくけこがぎぐげご]/.test(n),
-      /[たちつてとだぢづでど]/.test(n),
-      /[さしすせそざじずぜぞ]/.test(n),
-      /[はひふへほばびぶべぼぱぴぷぺぽ]/.test(n),
-      /[なにぬねのまみむめもん]/.test(n),
-      /[らりるれろやゆよわをゃゅょ]/.test(n),
-      /[あいうえお]/.test(n)
-    ];
-    const mouthFlags=[0,1,2,3,4].map(x=>v.includes(x));
-    const movementFlags=[v.some((x,i)=>i>0&&[0,4].includes(x)&&![0,4].includes(v[i-1])),v.some((x,i)=>i>0&&![0,4].includes(x)&&[0,4].includes(v[i-1])),v.some((x,i)=>i>0&&v[i-1]===x),moras.length<=2,moras.length>=4];
-    const rhythmFlags=[moras.length<=2,moras.length>=4,dv<=1,dv>=3,repeatVowel,v.length>=2&&v[0]===v.at(-1),a>other,other>a];
+    const chars=[...n],normal=plain(n);
+    const voiced=/[がぎぐげござじずぜぞだぢづでどばびぶべぼゔ]/.test(n),semi=/[ぱぴぷぺぽ]/.test(n);
+    const small=/[ぁぃぅぇぉゃゅょゎっゕゖ]/.test(n);
+    const repeat=chars.length!==new Set(chars).size;
     return {
-      speech_profile:bitmask(shapeFlags),mouth_profile:bitmask(mouthFlags),movement_profile:bitmask(movementFlags),sound_traits:bitmask(soundFlags),tone_profile:bitmask(toneFlags),rhythm_profile:bitmask(rhythmFlags),
-      mora_band:moras.length<=2?'2拍以下':moras.length===3?'3拍':moras.length===4?'4拍':'5拍以上',
-      voiced:voiced&&semi?'両方ある':voiced?'濁音がある':semi?'半濁音がある':'どちらもない',
-      special:count>1?'複数ある':special[0]?'鼻に抜ける音（ん）':special[1]?'詰まる音（っ）':special[2]?'小さい文字の音':special[3]?'長音符（ー）':'特にない',
-      vowel_variety:dv>=4?'4種類以上':dv===0?'母音なし':dv+'種類',
-      vowel_balance:a>other?'あ・おの響きが多い':a<other?'い・う・えの響きが多い':'同じくらい',
-      repeat_sound:yn(repeats>0),repeat_vowel:yn(repeatVowel),
-      vowel_adjacent:yn(v.some((x,i)=>i>0&&v[i-1]===x)),
-      rhyme:v.length<2?'比較できない':v[0]===v.at(-1)?'同じ母音':'違う母音',
-      vowel_only:yn(/[あいうえお]/.test(n)),
-      nasal_family:yn(/[なにぬねのまみむめも]/.test(n)),
-      glide_family:yn(/[ゃゅょやゆよ]/.test(n)),
-      long_sound:yn(longSound),
-      complexity:repeats===0?'同じ文字はない':repeats===1?'1回繰り返す':'2回以上繰り返す'
+      shape_profile:bitmask(shapeGroups.map(group=>[...normal].some(c=>group.includes(c)))),
+      visual_profile:bitmask(visualGroups.map(([,group])=>[...normal].some(c=>group.includes(c)))),
+      word_profile:bitmask(wordGroups.map(([,words])=>words.some(w=>n.includes(w)))),
+      visible_traits:bitmask([chars.length<=2,chars.length>=4,voiced,semi,small,/ん/.test(n),/ー/.test(n),repeat]),
+      kana_length:chars.length<=2?'1〜2文字':chars.length===3?'3文字':chars.length===4?'4文字':'5文字以上',
+      voiced:yn(voiced||semi),small:yn(small),repeat_sound:yn(repeat),has_n:yn(/ん/.test(n)),
+      vowel_only:yn(/[あいうえお]/.test(n)),long_mark:yn(/ー/.test(n)),
+
     };
   }
   const multi={
-    speech_profile:[
-      ['舌の奥で弾ける音','か・が の仲間'],
-      ['舌先で弾ける音','た・だ の仲間'],
-      ['息がすれる音','さ・ざ の仲間'],
-      ['息・唇で作る音','は・ば・ぱ の仲間'],
-      ['鼻に響く音','な・ま・ん の仲間'],
-      ['軽く流れる音','ら・や・わ の仲間（小さいゃ・ゅ・ょも含む）'],
-      ['母音だけの音','あ・い・う・え・お']
+    shape_profile:shapeGroups.map(group=>[[...group].join('・'),'']),
+    visual_profile:visualGroups.map(([label,group])=>[label,[...group].join("・")]),
+    kanji_parts:[
+      ['木・艹','例：桜・花'],
+      ['水・氵','例：水・海・清'],
+      ['日・月','例：明・晴'],
+      ['人・亻','例：人・仁・優'],
+      ['女','例：好・妃'],
+      ['心・忄','例：愛・優'],
+      ['口','例：和・咲（口の形）'],
+      ['糸','例：結・絢']
     ],
-    mouth_profile:[
-      ['あの響き','か・さ・た・な・は など'],
-      ['いの響き','き・し・ち・に・ひ など'],
-      ['うの響き','く・す・つ・ぬ・ふ など'],
-      ['えの響き','け・せ・て・ね・へ など'],
-      ['おの響き','こ・そ・と・の・ほ など']
-    ],
-    movement_profile:[
-      ['途中で「あ・お」の響きに変わる','例：りな（い→あ）、ひろ（い→お）'],
-      ['途中で「い・う・え」の響きに変わる','例：あき（あ→い）、こゆき（お→う）'],
-      ['同じ母音が続く','例：みき'],
-      ['短い響き（2拍以下）','例：あい'],
-      ['長い響き（4拍以上）','例：さくらこ']
-    ],
-    sound_traits:[
-      ['濁った音がある','が・ざ・だ・ば など'],
-      ['半濁音がある','ぱ・ぴ・ぷ・ぺ・ぽ'],
-      ['「ん」がある','鼻に抜ける音'],
-      ['小さい「っ」がある','詰まる音'],
-      ['小さい文字がある','ゃ・ゅ・ょ など（っ以外）'],
-      ['伸ばすような音がある','ゆう・めい・こう・長音符（ー）など。同じ母音の直後のあいうえおも含む'],
-      ['同じひらがなを繰り返す','例：ななみ']
-    ],
-    tone_profile:[
-      ['弾けるような音','か・が・た・だ の仲間'],
-      ['さ・はの仲間の響き','さ・ざ・は・ば・ぱ の仲間'],
-      ['鼻に響く音','な・ま・ん の仲間'],
-      ['軽く流れるような音','ら・や・わ の仲間'],
-      ['母音だけの音','あ・い・う・え・お']
-    ],
-    rhythm_profile:[
-      ['短い響き（2拍以下）','例：あい'],
-      ['長い響き（4拍以上）','例：さくらこ'],
-      ['母音がすべて同じ','例：みき'],
-      ['母音が3種類以上','例：あけみ'],
-      ['同じ母音が2回以上出る','例：はるか'],
-      ['最初と最後の母音が同じ','例：はるか'],
-      ['あ・おの響きが多い','名前全体の母音の半分より多い'],
-      ['い・う・えの響きが多い','名前全体の母音の半分より多い']
+    word_profile:wordGroups.map(([label,words])=>[label,words.join("・")]),
+    visible_traits:[
+      ['1〜2文字','例：あい'],
+      ['4文字以上','例：さくらこ'],
+      ['濁点（゛）がつく文字がある','例：ゆづき'],
+      ['半濁点（゜）がつく文字がある','例：ぱん'],
+      ['小さい文字がある','例：しょう、りゅう（ゃ・ゅ・ょ・っ など）'],
+      ['「ん」がある','例：りん'],
+      ['「ー」がある','長音符そのもの'],
+      ['同じ文字が2回以上出る','例：ななみ']
     ]
   };
   const questions={
-    speech_profile:['名前に含まれる音はどんな種類？','名前全体で、当てはまる音のグループをすべて選んでください。音の順番は関係ありません。',multi.speech_profile.map(x=>x[0])],
-    mouth_profile:['名前全体にどんな母音の響きがある？','名前全体で含まれる響きを選んでください。きゃは「あ」、きゅは「う」、きょは「お」。ん・っは数えません。',multi.mouth_profile.map(x=>x[0])],
-    movement_profile:['声に出したとき、響きはどう変わる？','名前の途中で、い・う・えの響きと、あ・おの響きが入れ替わるところがあれば選んでください。',multi.movement_profile.map(x=>x[0])],
-    sound_traits:['名前の発音にどんな特徴がある？','当てはまるものをすべて選んでください。',multi.sound_traits.map(x=>x[0])],
-    tone_profile:['名前にはどんな響きが含まれる？','順番は関係ありません。当てはまるものをすべて選んでください。',multi.tone_profile.map(x=>x[0])],
-    rhythm_profile:['名前全体の響きはどんな感じ？','当てはまるものをすべて選んでください。小さいゃ・ゅ・ょは前の音と一緒に数えます。',multi.rhythm_profile.map(x=>x[0])],
-    mora_band:['声に出すと何拍くらい？','例：きょうこは3拍。小さいゃ・ゅ・ょは前の音と一緒に数えます。',['2拍以下','3拍','4拍','5拍以上']],
-    script:['普段、名前をどんな文字で書く？','下の名前について答えてください。',['漢字のみ','ひらがな','カタカナ','漢字とかな','その他']],
-    kanji_count:['名前には漢字がいくつある？','ひらがな・カタカナだけなら0文字。',['0文字','1文字','2文字','3文字','4文字以上']],
-    strokes:['名前の漢字は全部で何画くらい？','漢字だけの合計です。分からなければ飛ばしてOK。',['なし','10画以下','11〜15画','16〜20画','21〜25画','26〜30画','31画以上']],
-    max_strokes:['一番画数の多い漢字は何画くらい？','分からなければ飛ばしてOK。',['なし','5画以下','6〜9画','10〜13画','14〜17画','18画以上']],
-    nature:['自然や季節を連想する漢字がある？','例：花、空、海、月、春、葉。迷ったら飛ばしてOK。',['ある','ない']],
-    virtue:['人柄や願いを表すような漢字がある？','例：愛、優、誠、健、幸、希。迷ったら飛ばしてOK。',['ある','ない']],
-    kanji_repeat:['同じ漢字を繰り返す名前？','例：同じ漢字が2回あれば「ある」。',['ある','ない']],
-    voiced:['名前に濁った音がある？','が・ざ・だ・ばなどの濁音、ぱ・ぴ・ぷ・ぺ・ぽの半濁音。',['どちらもない','濁音がある','半濁音がある','両方ある']],
-    special:['発音に特徴的な音がある？','複数当てはまるなら「複数ある」。',['特にない','鼻に抜ける音（ん）','詰まる音（っ）','小さい文字の音','長音符（ー）','複数ある']],
-    vowel_variety:['名前全体の母音は何種類？','例：はるかは あ・う の2種類、みきは い の1種類。',['母音なし','1種類','2種類','3種類','4種類以上']],
-    vowel_balance:['どんな響きが多い？','例：はるかは あ が多く、みきは い が多い。',['あ・おの響きが多い','い・う・えの響きが多い','同じくらい']],
-    nasal_family:['鼻に響く音が入っている？','な・に・ぬ・ね・の、ま・み・む・め・もが含まれるか。',['ある','ない']],
-    glide_family:['やわらかくつながる「や・ゆ・よ」の音がある？','小さいゃ・ゅ・ょも含みます。',['ある','ない']],
-    vowel_only:['母音だけで発音する音が入っている？','あ・い・う・え・おの音が、名前のどこかにあるか。',['ある','ない']],
-    repeat_sound:['同じひらがなが繰り返される？','例：ななみには「な」が2回あります。',['ある','ない']],
-    repeat_vowel:['繰り返される母音はある？','例：はるかは あ の響きが2回あります。',['ある','ない']],
-    rhyme:['最初と最後の母音は同じ響き？','例：はるかは は と か が同じ あ の響き。',['同じ母音','違う母音','比較できない']],
+    visual_profile:['名前をひらがなで書くと、どんな形？','下の文字から、自分の名前に入っている形を選ぶだけ。が→か、ゃ→やとして考えます。',multi.visual_profile.map(x=>x[0])],
+    kanji_parts:['名前の漢字に、こんな部品はある？','漢字の見た目だけで選んでください。ひらがな・カタカナだけの名前なら該当なしです。',multi.kanji_parts.map(x=>x[0])],
+    word_profile:['名前の中に、身近な言葉は入っている？','例：はると→「はる」。下の言葉が読みの中にそのままあるものを選んでください。',multi.word_profile.map(x=>x[0])],
+    shape_profile:['名前をひらがなにすると、どの組に当てはまる？','名前全体を見て、当てはまる組を選んでください。1文字でも入っていればOK（が→か、ゃ→や）。',multi.shape_profile.map(x=>x[0])],
+    visible_traits:['ひらがなで書いた名前の特徴は？','当てはまるものを選んでください。小さい文字も1文字です。',multi.visible_traits.map(x=>x[0])],
+    kana_length:['名前をひらがなで書くと何文字？','例：しょうは3文字。',['1〜2文字','3文字','4文字','5文字以上']],
+    script:['名前は普段どんな文字で書く？','下の名前について答えてください。',['漢字のみ','ひらがな','カタカナ','漢字とかな','その他']],
+    kanji_count:['名前に漢字は何文字ある？','ひらがなやカタカナだけなら0文字。',['0文字','1文字','2文字','3文字','4文字以上']],
+    kanji_repeat:['同じ漢字を2回以上使っている？','「々」も同じ漢字として数えます。',['ある','ない']],
+    voiced:['濁点（゛）や半濁点（゜）が付く文字がある？','例：ゆづき、ぱる。',['ある','ない']],
+    small:['小さい文字（ゃ・ゅ・ょ・っ など）がある？','例：しょう、りゅう。',['ある','ない']],
+    repeat_sound:['同じひらがなが2回以上出てくる？','例：ななみ。',['ある','ない']],
+    has_n:['名前に「ん」が入っている？','例：りん、けんと。',['ある','ない']],
+    vowel_only:['そのまま「あ・い・う・え・お」と書く文字がある？','例：あおい。か・き・く・け・こ などは含めません。',['ある','ない']],
+    long_mark:['名前に「ー」が入っている？','伸ばす記号そのものです。',['ある','ない']],
+
   };
-  const excludes={speech_profile:['tone_profile','nasal_family','glide_family','vowel_only'],mouth_profile:['vowel_variety'],movement_profile:['mora_band'],sound_traits:['voiced','special','repeat_sound'],tone_profile:['nasal_family','glide_family','vowel_only'],rhythm_profile:['mora_band','vowel_variety','vowel_balance','repeat_vowel','rhyme']};
-  const family={script:'writing',kanji_count:'writing',strokes:'strokes',max_strokes:'strokes',repeat_vowel:'vowel_repetition',vowel_variety:'vowel_repetition',vowel_balance:'vowel_balance',rhyme:'rhyme'};
-  const cost={speech_profile:.79,mouth_profile:.98,movement_profile:.67,sound_traits:.78,tone_profile:.88,rhythm_profile:.68,strokes:.82,max_strokes:.78,vowel_variety:.80,vowel_balance:.78,repeat_vowel:.84,rhyme:.82,nature:.95,virtue:.92};
-  const ortho=new Set(['script','kanji_count','strokes','max_strokes','nature','virtue','kanji_repeat']);
+  const excludes={visible_traits:['kana_length','voiced','small','repeat_sound','has_n','long_mark']};
+  const family={script:'writing',kanji_count:'writing'};
+  const cost={visual_profile:.93,kanji_parts:.85,word_profile:1.0,shape_profile:.85,visible_traits:1.0,kana_length:1.0,kanji_count:1.0,script:1.0,kanji_repeat:1.0};
+  const ortho=new Set(['script','kanji_count','kanji_repeat','kanji_parts']);
+  const exact=new Set();
   const softness=.06;
-  function prepare(data,orth){return data.names.map(([n,w])=>{const o={}; const d=orth.distribution[n];if(d)orth.keys.forEach((q,i)=>{o[q]=Object.fromEntries(d[i])});return {n,w,f:features(n),o}})}
+  function prepare(data,orth,parts){return data.names.map(([n,w],i)=>{const o={}; const d=orth.distribution[n];if(d)orth.keys.forEach((q,i)=>{o[q]=Object.fromEntries(d[i])});if(parts?.distributions?.[i])o.kanji_parts=Object.fromEntries(parts.distributions[i]);return {n,w,f:features(n),o}})}
   function prior(data,prepared,era,gender){const es=era?data.eras.map(x=>x[0]).indexOf(era):null,gs=gender?['male','female'].indexOf(gender):null;const ix=[];for(let e=0;e<data.eras.length;e++)for(let g=0;g<2;g++)if((es===null||es===e)&&(gs===null||gs===g))ix.push(e*2+g);return prepared.map(x=>{let p=ix.reduce((s,i)=>s+x.w[i],0)/ix.length;if(gs!==null){let same=0,all=0;for(let e=0;e<data.eras.length;e++){same+=x.w[e*2+gs];all+=x.w[e*2]+x.w[e*2+1]}p*=.12+.88*(all?same/all:.5)**.9}return {...x,p}}).filter(x=>x.p>0)}
   function ranking(cs){return [...cs].sort((a,b)=>b.p-a.p||(a.n<b.n?-1:a.n>b.n?1:0))}
-  function likelihood(c,q,a){if(!ortho.has(q))return c.f[q]===a?1:0;const d=c.o[q], k=questions[q][2].length;return d&&Object.keys(d).length?(1-softness)*(d[a]||0)+softness/k:1/k}
+  const questionValues=q=>ortho.has(q)&&multi[q]?Array.from({length:2**multi[q].length},(_,i)=>i):questions[q][2];
+  const hamming=(x,y)=>{let v=x^y,d=0;while(v){d++;v&=v-1}return d};
+  function likelihood(c,q,a){
+    if(!ortho.has(q))return c.f[q]===a?1:0;
+    const d=c.o[q],k=ortho.has(q)&&multi[q]?2**multi[q].length:questions[q][2].length;
+    if(!d||!Object.keys(d).length)return 1/k;
+    if(q==='kanji_parts'){
+      // A decomposition dictionary and a person's visible reading of a glyph
+      // are not identical. Smooth one/two-component discrepancies.
+      let mass=0;
+      for(const [mask,w] of Object.entries(d)){const dist=hamming(+mask,+a);mass+=w*(dist===0?1:dist===1?.11:dist===2?.014:0)}
+      return .90*mass/(1+8*.11+28*.014)+.10/k;
+    }
+    return (1-softness)*(d[a]||0)+softness/k;
+  }
   function apply(cs,q,a){if(a===null)return cs;if(!ortho.has(q)){if(!multi[q]){const matched=cs.filter(c=>c.f[q]===a);return matched.length?matched:cs;}let best=Infinity,out=[],near=[];for(const c of cs){let x=c.f[q]^a,d=0;while(x){d++;x&=x-1}if(d<best){best=d;out=[]}if(d===best)out.push(c);if(d===0)near.push(c);else if(d===1)near.push({...c,p:c.p*.025});else if(d===2)near.push({...c,p:c.p*.0003})}return near.length?near:out}return cs.map(c=>({...c,p:c.p*likelihood(c,q,a)}))}
   function choose(data,cs,used,method='balanced',limit=3){
     if(cs.length<2||used.length>=limit)return null;
     const sorted=ranking(cs),total=sorted.reduce((s,c)=>s+c.p,0);
     const uniform=.55*total/Math.max(1,cs.length);
-    const available=Object.keys(questions).filter(q=>!used.includes(q)&&(!family[q]||!used.some(x=>family[x]===family[q]))&&!used.some(x=>(excludes[x]||[]).includes(q)||(excludes[q]||[]).includes(x)));
+    const available=Object.keys(questions).filter(q=>(q!=='kanji_parts'||used.length>=3)&&!(q==='visual_profile'&&used.at(-1)==='shape_profile')&&!(q==='shape_profile'&&used.at(-1)==='visual_profile')&&!used.includes(q)&&(!family[q]||!used.some(x=>family[x]===family[q]))&&!used.some(x=>(excludes[x]||[]).includes(q)||(excludes[q]||[]).includes(x)));
     const globals=available.filter(q=>!ortho.has(q));
     const base=sorted[0].p+uniform;
     const split=(items,q)=>{let buckets=new Map();for(const c of items){let a=c.f[q];if(!buckets.has(a))buckets.set(a,[]);buckets.get(a).push(c)}return buckets};
@@ -168,11 +142,17 @@ const NameEngine=(()=>{
     // Compare with global questions, but avoid hard eliminations on unlisted spellings.
     const pool=sorted.slice(0,4000);
     for(const q of available.filter(x=>ortho.has(x))){
-      const options=questions[q][2],k=options.length;
+      const options=questionValues(q),k=options.length;
       let masses=new Float64Array(k),peaks=new Float64Array(k);
-      for(const c of pool){const d=c.o[q],v=c.p+uniform,floor=softness/k;if(!d||!Object.keys(d).length){for(let i=0;i<k;i++){masses[i]+=v/k;peaks[i]=Math.max(peaks[i],v/k)}}else for(let i=0;i<k;i++){const x=v*((1-softness)*(d[options[i]]||0)+floor);masses[i]+=x;peaks[i]=Math.max(peaks[i],x)}}
+      if(q==='kanji_parts'){
+        let floorMass=0,floorPeak=0;
+        for(const c of pool){const d=c.o[q],v=c.p+uniform,known=d&&Object.keys(d).length;
+          const floor=v*(known?softness:1)/k;floorMass+=floor;floorPeak=Math.max(floorPeak,floor);
+          if(known)for(const [a,w] of Object.entries(d)){const x=v*(1-softness)*w;masses[+a]+=x;peaks[+a]=Math.max(peaks[+a],x+floor)}
+        }for(let i=0;i<k;i++){masses[i]+=floorMass;peaks[i]=Math.max(peaks[i],floorPeak)}
+      }else for(const c of pool){const d=c.o[q],v=c.p+uniform,floor=softness/k;if(!d||!Object.keys(d).length){for(let i=0;i<k;i++){masses[i]+=v/k;peaks[i]=Math.max(peaks[i],v/k)}}else for(let i=0;i<k;i++){const x=v*((1-softness)*(d[options[i]]||0)+floor);masses[i]+=x;peaks[i]=Math.max(peaks[i],x)}}
       const mass=masses.reduce((s,x)=>s+x,0),entropy=masses.reduce((s,x)=>x>0?s-(x/mass)*Math.log2(x/mass):s,0);
-      if(entropy>.12)record(q,(peaks.reduce((s,x)=>s+x,0)-base)*(cost[q]??1)*(used.length<3?.55:used.length<6?.75:1),entropy);
+      if(entropy>.12)record(q,(peaks.reduce((s,x)=>s+x,0)-base)*(cost[q]??1)*(q==='kanji_parts'?.82:used.length<3?.55:used.length<6?.75:1),entropy);
     }
     return best?.q??null;
   }

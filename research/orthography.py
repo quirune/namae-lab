@@ -22,8 +22,7 @@ def spelling_features(s,strokes):
     'nature':'ある' if any(c in NATURE for c in kanji) else 'ない',
     'virtue':'ある' if any(c in VIRTUE for c in kanji) else 'ない',
     'kanji_repeat':'ある' if len(kanji)!=len(set(kanji)) or '々' in s else 'ない'}
-def build():
-    kd=unpack(RAW/'kanjidic2.tgz');strokes={x['literal']:x['misc']['strokeCounts'][0] for x in kd['characters'] if x['misc']['strokeCounts']}
+def spelling_forms():
     jm=unpack(RAW/'jmnedict.tgz');sp=collections.defaultdict(set)
     for w in jm['words']:
         if not any(set(tr['type'])&{'given','fem','masc'} for tr in w['translation']):continue
@@ -49,6 +48,10 @@ def build():
             n=normalize(row['reading']);s=row['kanji']
             if row['kind']=='given' and valid(n) and s:
                 sp[n].add(s);counts[n][s]+=int(row['count'])
+    return sp,counts
+def build():
+    kd=unpack(RAW/'kanjidic2.tgz');strokes={x['literal']:x['misc']['strokeCounts'][0] for x in kd['characters'] if x['misc']['strokeCounts']}
+    sp,counts=spelling_forms()
     d=json.loads((ROOT.parent/'docs/model.json').read_text())
     # Candidate probabilities encode dictionary/plausibility, not real spelling frequencies.
     keylist=['script','kanji_count','strokes','max_strokes','nature','virtue','kanji_repeat']
