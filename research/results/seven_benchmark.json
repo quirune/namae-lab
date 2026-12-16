@@ -1,0 +1,146 @@
+{
+  "validation": {
+    "baseline|0.15": {
+      "total": 12014,
+      "top1": 969,
+      "top5": 2594,
+      "rareTotal": 2522,
+      "rareTop1": 12,
+      "rareTop5": 54
+    },
+    "complexity|0.15": {
+      "total": 12014,
+      "top1": 1233,
+      "top5": 2987,
+      "rareTotal": 2522,
+      "rareTop1": 21,
+      "rareTop5": 93
+    },
+    "familiarity|0.15": {
+      "total": 12014,
+      "top1": 1189,
+      "top5": 2930,
+      "rareTotal": 2522,
+      "rareTop1": 14,
+      "rareTop5": 76
+    },
+    "both|0.15": {
+      "total": 12014,
+      "top1": 1402,
+      "top5": 3338,
+      "rareTotal": 2522,
+      "rareTop1": 29,
+      "rareTop5": 126
+    },
+    "both|0.25": {
+      "total": 12014,
+      "top1": 1365,
+      "top5": 3334,
+      "rareTotal": 2522,
+      "rareTop1": 25,
+      "rareTop5": 121
+    }
+  },
+  "holdout": {
+    "baseline|0.15": {
+      "total": 3044,
+      "top1": 238,
+      "top5": 634,
+      "rareTotal": 643,
+      "rareTop1": 6,
+      "rareTop5": 16
+    },
+    "both|0.15": {
+      "total": 3044,
+      "top1": 323,
+      "top5": 833,
+      "rareTotal": 643,
+      "rareTop1": 7,
+      "rareTop5": 34
+    }
+  },
+  "2025_popular": {
+    "baseline|0.15": {
+      "total": 261,
+      "top1": 111,
+      "top5": 153,
+      "rareTotal": 11,
+      "rareTop1": 0,
+      "rareTop5": 0
+    },
+    "both|0.15": {
+      "total": 261,
+      "top1": 126,
+      "top5": 167,
+      "rareTotal": 11,
+      "rareTop1": 0,
+      "rareTop5": 0
+    }
+  },
+  "2026_popular": {
+    "baseline|0.15": {
+      "total": 239,
+      "top1": 92,
+      "top5": 128,
+      "rareTotal": 12,
+      "rareTop1": 0,
+      "rareTop5": 0
+    },
+    "both|0.15": {
+      "total": 239,
+      "top1": 110,
+      "top5": 139,
+      "rareTotal": 12,
+      "rareTop1": 0,
+      "rareTop5": 0
+    }
+  },
+  "caveat": "Synthetic spelling-derived answers, not observed user answers. Birth month missing in broad-name evaluation (4 vs 6 answered questions).",
+  "selected": [
+    "both",
+    0.15
+  ],
+  "rare_mode_validation": {
+    "300": {
+      "total": 12014,
+      "top1": 1355,
+      "top5": 3204,
+      "rareTotal": 2522,
+      "rareTop1": 37,
+      "rareTop5": 183
+    },
+    "1000": {
+      "total": 12014,
+      "top1": 1271,
+      "top5": 3030,
+      "rareTotal": 2522,
+      "rareTop1": 50,
+      "rareTop5": 215
+    },
+    "3000": {
+      "total": 12014,
+      "top1": 1128,
+      "top5": 2754,
+      "rareTotal": 2522,
+      "rareTop1": 61,
+      "rareTop5": 246
+    },
+    "10000": {
+      "total": 12014,
+      "top1": 982,
+      "top5": 2399,
+      "rareTotal": 2522,
+      "rareTop1": 68,
+      "rareTop5": 244
+    }
+  },
+  "rare_mode_weight": 10000,
+  "rare_mode_holdout": {
+    "total": 3044,
+    "top1": 244,
+    "top5": 603,
+    "rareTotal": 643,
+    "rareTop1": 22,
+    "rareTop5": 71
+  }
+}
