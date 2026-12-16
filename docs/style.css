@@ -26,3 +26,7 @@ header a.wordmark,header a.quiet{text-decoration:none;display:block}
 .month-choices{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line)}
 .month-choices .option{justify-content:center;min-height:57px;border-right:1px solid var(--line);padding:10px 4px;text-align:center}
 .month-choices .option:after{content:none}
+
+.theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.theme-choices .option{font-size:14px;min-height:53px;gap:6px}
+.theme-choices .tick{width:19px;height:19px;flex-basis:19px}

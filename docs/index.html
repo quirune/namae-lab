@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fffdf9">
 <meta name="description" content="名前の統計をもとに、あなたの下の名前を推理するクイズ。">
 <title>名の推理室</title>
-<link rel="stylesheet" href="style.css?rev=statistical-20261216">
+<link rel="stylesheet" href="style.css?rev=semantic-20261216">
 </head>
 <body>
 <div class="page">
@@ -20,11 +20,12 @@
 <p>このサイトの派生モデル <a href="data/manifest.json">派生データのファイル一覧</a> は <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> で提供します。元辞書の著作権を主張しません。</p><p><a href="https://www.edrdg.org/jmdict/edict.html">辞書の説明（EDRDG）</a> · <a href="https://www.edrdg.org/edrdg/licence.html">EDRDG利用条件</a> · <a href="licenses/edrdg-licence.html">利用条件の保存版</a></p>
 <h2>Japanese Personal Name Dataset</h2><p>shuheilocale, <a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（MIT）。読み候補、人気サブセット、年代別集計を使用。<a href="licenses/shuheilocale-MIT.txt">MITライセンス全文</a>。年代集計には下記の典拠データ・Wikidataの情報が含まれます。</p>
 <h2>Web NDL Authorities / Wikidata</h2><p>国立国会図書館 <a href="https://id.ndl.go.jp/auth/ndla">Web NDL Authorities</a> 由来の辞書データと <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata（CC0）</a> を利用。出生月が判明している記録のみを、2026年12月16日に名前の読み、出生年代、性別、出生月ごとに集計しました。学習用と評価用はWikidataの識別子末尾によって事前に分割し、氏名や識別子は収録していません。著名人などの記録に偏っており、一般人口を代表しません。</p>
+<h2>出生名の集計（2004〜2018年）</h2><p>Ogihara, Y. (2020). <a href="https://doi.org/10.1186/s13104-020-05409-3">Baby names in Japan, 2004–2018: common writings and their readings</a>. BMC Research Notes 13, 553. <a href="https://doi.org/10.17605/OSF.IO/2WURJ">データ</a>。原調査は明治安田生命保険相互会社。論文中のデータに対する<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>の記載を確認し、上位名の集計を年代別の重みと表記の特徴に変換しました。全人口を代表するデータではありません。</p>
 <h2>精度検証用データ（公開モデルには不使用）</h2><p>Bond, Francis &amp; Barešová, Ivona (2026). Japanese Given Names: Data, Analysis, and Interactive Resources. <a href="https://doi.org/10.5281/zenodo.18591986">Zenodo</a>。ベビーカレンダー（株式会社ベビーカレンダー）の公開研究集計は精度検証のみに使用し、原データや同データで学習した重みを公開モデルに入れていません。</p>
-<p>月別人気名は、<a href="https://corp.baby-calendar.jp/wp-content/uploads/2025/07/202506_nameranking_babycalendar.pdf">ベビーカレンダーの月間名付け調査</a>を研究目的で確認しました。Ogihara (2020, <a href="https://doi.org/10.1186/s13104-020-05409-3">論文</a>; 2025, <a href="https://doi.org/10.1016/j.dib.2025.111497">論文</a>) の2004〜2024年の集計も研究目的で確認しています。これらの月別・近年出生名の研究用集計は公開モデルの学習には使用していません。</p>
+<p>月別人気名は、<a href="https://corp.baby-calendar.jp/wp-content/uploads/2025/07/202506_nameranking_babycalendar.pdf">ベビーカレンダーの月間名付け調査</a>を研究目的で確認しました。Ogihara (2025, <a href="https://doi.org/10.1016/j.dib.2025.111497">論文</a>) の2019〜2024年の集計も研究目的で確認しています。これらの研究用集計は公開モデルには使用していません。</p>
 <h2>プライバシー</h2><p>回答と推定はブラウザ内で処理し、回答・名前・年代・性別をサーバーへ送信したり、アプリ内に永続保存したりしません。アカウント登録や入力フォーム、広告トラッキングも実装していません。ホスティングサービスの通常のアクセス記録は別途発生する場合があります。外部の出典リンクを開く場合は各サイトの取り扱いに従います。</p>
 <h2>免責と更新</h2><p>すべての読みを網羅するものではなく、正答を保証しません。辞書更新は毎月確認・取得し、検証のうえ再ビルドする運用手順をソースに用意しています。</p></section></template>
 <noscript>このクイズにはJavaScriptが必要です。</noscript>
-<script src="stats-engine.js?rev=statistical-20261216"></script><script src="app.js?rev=statistical-20261216"></script>
+<script src="stats-engine.js?rev=semantic-20261216"></script><script src="app.js?rev=semantic-20261216"></script>
 </body>
 </html>

@@ -1,0 +1,19 @@
+SELECT ?yearband ?gender ?reading ?month ?fold ?spelling (COUNT(DISTINCT ?p) AS ?count) WHERE {
+  { SELECT DISTINCT ?p ?gender ?reading ?birth WHERE {
+    ?p wdt:P1814 ?kana; wdt:P27 wd:Q17; wdt:P21 ?gender; p:P569 ?stmt.
+    VALUES ?gender {wd:Q6581097 wd:Q6581072}
+    FILTER(REGEX(STR(?p),"[89]$"))
+    ?stmt a wikibase:BestRank; psv:P569 ?time.
+    ?time wikibase:timeValue ?birth; wikibase:timePrecision ?precision.
+    FILTER(?precision>=10 && ?birth >= "1980-01-01T00:00:00Z"^^xsd:dateTime && ?birth < "1990-01-01T00:00:00Z"^^xsd:dateTime)
+    BIND(REPLACE(STR(?kana), "[　]+", " ") AS ?normalized)
+    FILTER(REGEX(?normalized, "^[ぁ-ゖァ-ヶー]+ [ぁ-ゖァ-ヶー]+$"))
+    BIND(STRAFTER(?normalized," ") AS ?reading)
+  } }
+  ?p wdt:P735 ?given.
+  ?given rdfs:label ?spelling.
+  FILTER(LANG(?spelling)="ja" && REGEX(STR(?spelling),"^[一-龯々ぁ-ゖァ-ヶー]{1,5}$"))
+  BIND(1980 AS ?yearband)
+  BIND(MONTH(?birth) AS ?month)
+  BIND("test" AS ?fold)
+} GROUP BY ?yearband ?gender ?reading ?month ?fold ?spelling

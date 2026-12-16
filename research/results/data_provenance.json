@@ -188,5 +188,21 @@
       "10.17605/OSF.IO/BQUJN"
     ],
     "license_metadata": "unspecified"
+  },
+  "ogihara_2020": {
+    "article": "https://doi.org/10.1186/s13104-020-05409-3",
+    "data": "https://doi.org/10.17605/OSF.IO/2WURJ",
+    "file": "https://osf.io/download/cdt6j/",
+    "file_sha256": "411294b0ae60cc026e1c7338d6e675afd9dc44c6d12789fa857be3747cc65cf6",
+    "usage": "derived aggregate model; article explicitly applies CC0 waiver to data made available in article; OSF metadata lacks separate license; original source credited as Meiji Yasuda",
+    "rows": 781,
+    "aggregate_observations": 7779,
+    "unique_readings": 184
+  },
+  "onomaverse": {
+    "url": "https://github.com/onomaverse/datasets/releases/tag/v2026.10",
+    "license": "CC BY 4.0",
+    "japan_freq_rows": 87,
+    "usage": "rejected: sparse coverage and population-proxy mismatch"
   }
 }

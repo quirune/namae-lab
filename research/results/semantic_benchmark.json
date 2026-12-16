@@ -1,0 +1,78 @@
+{
+  "open_table": {
+    "rows": 781,
+    "aggregate_observations": 7779,
+    "unique_readings": 184
+  },
+  "themes": [
+    "花・植物",
+    "空・光・天気",
+    "海・水・大地",
+    "季節・時間",
+    "優しさ・愛情",
+    "強さ・健康",
+    "知性・誠実",
+    "美しさ・芸術",
+    "幸せ・願い"
+  ],
+  "validation": {
+    "0": {
+      "total": 12014,
+      "top1": 669,
+      "top5": 2042,
+      "rareTotal": 2522,
+      "rareTop1": 3,
+      "rareTop5": 22
+    },
+    "1": {
+      "total": 12014,
+      "top1": 788,
+      "top5": 2105,
+      "rareTotal": 2522,
+      "rareTop1": 3,
+      "rareTop5": 19
+    },
+    "2": {
+      "total": 12014,
+      "top1": 799,
+      "top5": 2154,
+      "rareTotal": 2522,
+      "rareTop1": 3,
+      "rareTop5": 19
+    },
+    "4": {
+      "total": 12014,
+      "top1": 774,
+      "top5": 2143,
+      "rareTotal": 2522,
+      "rareTop1": 3,
+      "rareTop5": 13
+    }
+  },
+  "notes": "Paired answers inferred from tagged spellings. 4 independent questions on birth name dataset (month absent); 5 on 2025 monthly top entries only. Validation selects prior scale. No private data is exported.",
+  "sample1200": {
+    "total": 1200,
+    "top1": 79,
+    "top5": 216,
+    "rareTotal": 240,
+    "rareTop1": 0,
+    "rareTop5": 0
+  },
+  "holdout": {
+    "total": 3044,
+    "top1": 182,
+    "top5": 546,
+    "rareTotal": 643,
+    "rareTop1": 1,
+    "rareTop5": 6
+  },
+  "2025_popular": {
+    "total": 261,
+    "top1": 72,
+    "top5": 144,
+    "rareTotal": 11,
+    "rareTop1": 0,
+    "rareTop5": 0
+  },
+  "selected_scale": 2
+}

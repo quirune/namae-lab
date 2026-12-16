@@ -3,12 +3,14 @@ const docs=process.argv[2]||path.join(__dirname,'../../docs');
 const E=require(path.resolve(docs,'stats-engine.js'));
 const manifest=JSON.parse(fs.readFileSync(path.join(docs,'data/manifest.json')));
 const packed=key=>JSON.parse(z.gunzipSync(Buffer.concat(manifest[key].map(p=>fs.readFileSync(path.join(docs,p))))));
-const d=packed('model'),o=packed('orthography'),s=packed('seasonal'),prep=E.prepare(d,o,s);
+const d=packed('model'),o=packed('semantic'),s=packed('seasonal'),prep=E.prepare(d,o,s);
 assert.deepEqual(Object.keys(E.questions),['birth_month','writing_profile','theme_profile']);
 assert.equal(s.audit.train,93348);
+assert.equal(o.audit.aggregate_observations,7779);
+assert.equal(E.multi.theme_profile.length,9);
 for(const [era,gender] of [['2000b','female'],['pre1970','male'],[null,null]]){
  let cs=E.prior(d,prep,era,gender),used=[];
- for(const a of ['5月','漢字2文字','自然・季節']){
+ for(const a of ['5月','漢字2文字',1<<4]){
   const q=E.choose(d,cs,used);assert(q);used.push(q);cs=E.apply(cs,q,a);
  }
  assert.equal(cs.length,d.names.length);assert(cs.every(c=>Number.isFinite(c.p)&&c.p>0));
