@@ -5,7 +5,7 @@ No derived data/model weights from these reports are included in the release.
 from common import RAW, DERIVED, normalize, valid
 from statistical_research import spelling_profile
 from pathlib import Path
-import re, csv, collections, numpy as np, json, unicodedata
+import argparse, re, csv, collections, numpy as np, json, unicodedata
 def extract():
     rows=[]
     for f in sorted((RAW/'monthly').glob('*.txt')):
@@ -55,5 +55,19 @@ def eval_rows(rows):
         results[str(step)]=dict(hits)
     return {'train_2024_entries':sum(y==2024 for y,*rest in rows),'test_2025_entries':len(tests),'files':len({(y,m) for y,m,*rest in rows}),'unique_training_readings':len(inventory),'scores':results,'caveat':'Unweighted listed spelling entries with a single predominant reading, popular names only; not population accuracy; research only.'}
 if __name__=='__main__':
-    rows=extract();out=eval_rows(rows);print(json.dumps(out,ensure_ascii=False,indent=2))
+    ap=argparse.ArgumentParser();ap.add_argument('--month');args=ap.parse_args()
+    rows=extract();out=eval_rows(rows)
+    if args.month:
+        from statistical_research import inventory,read_month,prior,month_factor,spell_probs,score
+        names=[n for n,_ in inventory()];train,_,audit=read_month(args.month,names)
+        tests=collections.Counter()
+        for y,m,g,s,n,r in rows:
+            if y==2025:tests[8,g,m-1,n,*spelling_profile(s)]+=1
+        p=prior(train)[:,:,None,:]*month_factor(train,'pooled')
+        profile=spell_probs(names,np.zeros((2,len(names),5,4),np.float32))
+        freq=dict(zip(names,train.sum(axis=(0,1,2))))
+        out['public_preview_5_questions']=score(tests,names,p,freq,profile,5)
+        out['public_preview_caveat']='The preview uses only Wikidata training-fold statistics and dictionary spelling profiles, not Baby Calendar data for training. This score is on the same popular-name entries.'
+    print(json.dumps(out,ensure_ascii=False,indent=2))
     (DERIVED/'monthly_rank_pilot.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+

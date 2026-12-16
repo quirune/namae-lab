@@ -29,5 +29,24 @@
       "coverage": 245
     }
   },
-  "caveat": "Unweighted listed spelling entries with a single predominant reading, popular names only; not population accuracy; research only."
+  "caveat": "Unweighted listed spelling entries with a single predominant reading, popular names only; not population accuracy; research only.",
+  "public_preview_5_questions": {
+    "total": 261,
+    "top1": 14,
+    "top5": 44,
+    "rareTotal": 44,
+    "rareTop1": 0,
+    "rareTop5": 0,
+    "byEra": {
+      "8": {
+        "total": 261,
+        "top1": 14,
+        "top5": 44,
+        "rareTotal": 44,
+        "rareTop1": 0,
+        "rareTop5": 0
+      }
+    }
+  },
+  "public_preview_caveat": "The preview does not train on Baby Calendar rankings; it uses only Wikidata training-fold statistics and dictionary spelling profiles. This score is on the same popular-name 2025 rank entries."
 }
