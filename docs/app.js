@@ -1,6 +1,6 @@
 (async()=>{
 'use strict';
-const E=NameEngine, app=document.querySelector('#app');
+const E=NameStatistics, app=document.querySelector('#app');
 const node=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const btn=(p,text,cls,fn)=>{const b=node('button',text,cls);b.type='button';b.onclick=fn;p.append(b);return b};
 const fmt=x=>Number(x).toLocaleString('ja-JP');
@@ -12,8 +12,8 @@ async function packed(key,manifest){
  return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
 }
 try{
- const manifest=await (await fetch('data/manifest.json?rev=easy-20261216')).json();
- [data,orth,parts,bench]=await Promise.all([packed('model',manifest),packed('orthography',manifest),packed('kanji_parts',manifest),fetch('benchmark.json?rev=easy-20261216').then(r=>r.json())]);if(parts.distributions.length!==data.names.length)throw Error("component data mismatched");prepared=E.prepare(data,orth,parts)
+ const manifest=await (await fetch('data/manifest.json?rev=statistical-20261216')).json();
+ [data,orth,parts,bench]=await Promise.all([packed('model',manifest),packed('orthography',manifest),packed('seasonal',manifest),fetch('benchmark.json?rev=statistical-20261216').then(r=>r.json())]);prepared=E.prepare(data,orth,parts)
 }catch(err){app.replaceChildren(node('p','データを読み込めませんでした。最新のブラウザで再読み込みしてください。','wait'));btn(app,'もう一度読み込む','primary',()=>location.reload());return}
 let history=[],current=location.hash==='#about'?'info':location.hash==='#privacy'?'privacy':'intro',previous='intro',limit=5,run=0,feedback='',correct=false,correctName='',rejected=new Set(),drafts=new Map();
 const jump=()=>window.scrollTo({top:0,behavior:'auto'});
@@ -30,7 +30,7 @@ function state(){
 function intro(){
  const s=node('section',undefined,'intro'),title=node('h1');
  title.append(document.createTextNode('あなたの名前、'),document.createElement('br'),document.createTextNode('当ててみます'),node('span','。'));
- s.append(title,node('p','名前の統計といくつかの質問から、下の名前を推理します。最初は5問（複数選択あり）。分からない質問は飛ばして大丈夫です。'));
+ s.append(title,node('p','名前の統計といくつかの質問から、下の名前を推理します。5つの質問に答えるだけ。ひらがなそのものは尋ねません。分からない質問は飛ばして大丈夫です。'));
  btn(s,'はじめる','primary',play);app.append(s);
 }
 function question(q,cs){
@@ -42,7 +42,7 @@ function question(q,cs){
  else if(q==='gender'){title='名前の性別区分は？';hint='統計上の傾向を使います。答えたくない場合は飛ばしてください。';opts=[['female','女性'],['male','男性']]}
  else{const def=E.questions[q];title=def[0];hint=def[1];opts=def[2].map(a=>[a,a])}
  const h=node('h1',title);h.tabIndex=-1;s.append(progress,rule,h,node('p',hint,'hint'));
- const choices=node('div',undefined,q==='shape_profile'?'choices group-choices':'choices');
+ const choices=node('div',undefined,q==='birth_month'?'choices month-choices':'choices');
  if(E.multi[q]){
    let mask=drafts.get(q)??0;const selected=E.multi[q];const buttons=[];
    selected.forEach(([lab,example],j)=>{const b=btn(choices,'','option multi-option',()=>{mask^=2**j;drafts.set(q,mask);b.setAttribute('aria-pressed',String(!!(mask&2**j)));next.textContent=mask?'次へ':'該当なしで進む'});b.setAttribute('aria-pressed',String(!!(mask&2**j)));const words=node('span',undefined,'option-copy');words.append(node('span',lab));if(example)words.append(node('small',example));const tick=node('span','✓','tick');tick.setAttribute('aria-hidden','true');b.append(words,tick);buttons.push(b)});
@@ -71,11 +71,11 @@ function game(token){
  setTimeout(()=>{if(token!==run||current!=='game')return;const {cs,used}=state();const q=history.length<limit?E.choose(data,cs,used,'balanced',limit-2):null;if(q)question(q,cs);else{app.replaceChildren();result(cs)}},15)
 }
 function info(){
- const el=node('section',undefined,'info'),a=data.audit;
- el.append(node('h1','このサイトについて'),node('p','日本語の名前の「読み」を推理するクイズです。文字を1つずつ尋ねるのではなく、年代・名前全体の文字の特徴・漢字表記の傾向を使います。'));
- el.append(node('h2','利用しているデータ'),node('p',fmt(a.unique_model_readings)+'種類の読み、'+fmt(orth.audit.dictionary_pairs)+'通りの辞書上の読みと表記の組み合わせ。JMnedict・KANJIDIC2・KRADFILE・日本人姓名辞書・NDL/Wikidata由来の集計を使用しています。'));
- el.append(node('h2','精度について'),node('p','名前の一文字ずつを尋ねず、全体のひらがなの形や表記の特徴を使って候補を絞ります。推定は辞書と統計に基づくもので、実際の利用者の正答率や母集団の頻度を保証しません。'));
- if(bench.paired){const p=bench.paired,t=node('table'),h=node('tr');['質問数','1位','5位以内'].forEach(x=>h.append(node('th',x)));t.append(h);for(const [label,b] of [['5問',p.five],['最大8問',p.eight],['最大11問',p.eleven]])if(b){let r=node('tr');r.append(node('td',label),node('td',(100*b.top1/b.total).toFixed(1)+'%'),node('td',(100*b.top5/b.total).toFixed(1)+'%'));t.append(r)}el.append(node('p','表記と読みの両方がある研究データから、出現数に応じて無作為抽出した'+fmt(p.sampleSize)+'件での模擬回答（複数選択を含む）。追加質問の結果は、それ以前に表示した正解も含む累積値です。'),t);if(p.eleven?.rareTotal)el.append(node('p','研究データで5回以下しか出現しなかった読み（'+fmt(p.eleven.rareTotal)+'件）では、最大11問で5位以内 '+(100*p.eleven.rareTop5/p.eleven.rareTotal).toFixed(1)+'% でした。実利用者での正答率ではありません。'))}
+ const el=node('section',undefined,'info');
+ el.append(node('h1','このサイトについて'),node('p','生まれた年代・性別・出生月と、名前の表記や意味の傾向を使って読みを推理します。名前のひらがなを直接尋ねることはありません。'));
+ el.append(node('h2','利用しているデータ'),node('p',fmt(data.names.length)+'種類の名前の読み。Wikidataの出生月が分かる記録を集計し、'+fmt(parts.audit.train)+'件の学習用集計観測から年代・性別・月の傾向を推定します。読みと表記の辞書も使用します。'));
+ el.append(node('h2','精度について'),node('p','出生月による傾向には世代差があります。Wikidataの記録は一般人口を代表せず、珍しい名前や近年の出生名の推定には限界があります。意味の分類は辞書に基づく近似です。'));
+ if(bench.all_month?.pooled){const b=bench.all_month.pooled;el.append(node('p','Wikidataの評価用'+fmt(b.total)+'件では、年代・性別・出生月のみで1位 '+(100*b.top1/b.total).toFixed(1)+'%、5位以内 '+(100*b.top5/b.total).toFixed(1)+'%。5問の実利用者正答率は未計測です。'));}
  el.append(node('h2','プライバシー'),node('p','回答は端末内だけで処理し、保存・送信しません。'));
  app.append(el);
 }

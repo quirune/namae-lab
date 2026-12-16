@@ -1,0 +1,192 @@
+{
+  "retrieved": "2026-12-16",
+  "wikidata": {
+    "license": "CC0",
+    "query": "research/queries/wd_month_split.rq",
+    "sha256": "1d45e5fd8827a4f15923a7ddca19e68f53ce4e3a1659cb68c4cd298a98e9fce7",
+    "total_observations": 116716,
+    "train_observations": 93348,
+    "test_observations": 23368
+  },
+  "monthly_reports": {
+    "status": "research-only",
+    "manifest": [
+      {
+        "month": "202401",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/02/202401_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "4737117",
+        "sha256": "957e5fa1ebb1a2263de83295d6676b62a89fe90564a5815c329dd38d1471c9ea"
+      },
+      {
+        "month": "202402",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/03/202402_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "4809183",
+        "sha256": "df619ed04cf345b1542ed8ede91bc4ea1121ceb1294a96e054eeb35e66004ea0"
+      },
+      {
+        "month": "202403",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/04/202403_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5052046",
+        "sha256": "2c33e0ce40d2a16317375b8edfa0ca88e9c78c84e9c8e763326478be64d62c34"
+      },
+      {
+        "month": "202404",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/05/202404_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "4952973",
+        "sha256": "414019f1dbeb39a7d964a5cea32456c5fdff49fd54fad62f79372c3a224bb72d"
+      },
+      {
+        "month": "202405",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/06/202405_nameranking_babycalendar.pdf",
+        "status": "unavailable",
+        "bytes": "",
+        "sha256": ""
+      },
+      {
+        "month": "202406",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/07/202406_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "4907151",
+        "sha256": "6df6e196b35930c4e853e91f4baa28f1edd845a2d61abd892d0e7e62cb9e5661"
+      },
+      {
+        "month": "202407",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/08/202407_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5066929",
+        "sha256": "d3087d7ce439eb1dae9d4b48711da1eec6c83c995154f6595a66846468883af8"
+      },
+      {
+        "month": "202408",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/09/202408_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5157875",
+        "sha256": "d174c276ec56b0bb04432bd6c849c8137d0a6d952f03ad39d5be4c28c1458c08"
+      },
+      {
+        "month": "202409",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/10/202409_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1307391",
+        "sha256": "7c4b7562d39223fe7bf8228b573554b04d9c2873c8b9dd774dd4c53f444a5e3c"
+      },
+      {
+        "month": "202410",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/11/202410_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1499470",
+        "sha256": "d067131b4e6fb5d2ebd46aeb48d41e5f4c1e2f1365a6774f41bc373f77665e98"
+      },
+      {
+        "month": "202411",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2024/12/202411_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1447069",
+        "sha256": "d8ee51e68da15938316ab30a849e71edd2699b7d22a58c8af47f128d55fbd602"
+      },
+      {
+        "month": "202412",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/01/202412_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1570623",
+        "sha256": "e12ca0a693ce119cad99f82b3dc977d68219f10420a72b30737ba4b4424162e8"
+      },
+      {
+        "month": "202501",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/02/202501_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1578116",
+        "sha256": "9d42e42825f9cd02970d304599df9eddce6db3687ea4025db396ef59528ee10c"
+      },
+      {
+        "month": "202502",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/03/202502_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5341468",
+        "sha256": "7d6b3fcff0d49fa3e9ad1d2a7de7335ca84737f550e6811e0fd0d39c92617639"
+      },
+      {
+        "month": "202503",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/04/202503_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5342539",
+        "sha256": "d207dac8d88e1d383e10e4a1d0700b459b7e4f51713af3fdf51c66e5e19c079a"
+      },
+      {
+        "month": "202504",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/05/202504_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5328143",
+        "sha256": "4013d7c435478e09fc287a02e5a53e1f74239116bb2b5b7f42d447458682bac3"
+      },
+      {
+        "month": "202505",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/06/202505_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1508636",
+        "sha256": "0e8645480f7504570abddc9f6604c9ed7b9bb156dce14a44a0dfa86c8f9d91b8"
+      },
+      {
+        "month": "202506",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/07/202506_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1493284",
+        "sha256": "0b6e1a45c78c8ecfa6b6e87a50f1c896e8441d81022eaea31793992a72976ba8"
+      },
+      {
+        "month": "202507",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/08/202507_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1357914",
+        "sha256": "aba5e9994612789e91597e6f6663b12b188940adf0e227fd85d5f6c765557b5f"
+      },
+      {
+        "month": "202508",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/09/202508_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "1307260",
+        "sha256": "67f9d008ce037f748f20c31d667310dbcaa1ec66f91273c81f3a18278920120d"
+      },
+      {
+        "month": "202509",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/10/202509_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5255843",
+        "sha256": "606fa99383694a5f9db87eb9bb7b759e44556e56a0dcd4bcf44db5334117f836"
+      },
+      {
+        "month": "202510",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/11/202510_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5323352",
+        "sha256": "dddfc553c00e5dbc2e3a4970681ca3069632ba4759b17963a8b138d7cbcd89f5"
+      },
+      {
+        "month": "202511",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2025/12/202511_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5266826",
+        "sha256": "ce84969dc936e06b19c307d0b0d0c4f5baf216b172e6ab40cf29219a65f343c5"
+      },
+      {
+        "month": "202512",
+        "url": "https://corp.baby-calendar.jp/wp-content/uploads/2026/01/202512_nameranking_babycalendar.pdf",
+        "status": "retrieved",
+        "bytes": "5858692",
+        "sha256": "24f3aa6dc74b8083a27d7e6eab6e6101251dc1f4e699e59ad967b3499c13f583"
+      }
+    ]
+  },
+  "osf": {
+    "status": "research-only",
+    "doi": [
+      "10.17605/OSF.IO/2WURJ",
+      "10.17605/OSF.IO/BQUJN"
+    ],
+    "license_metadata": "unspecified"
+  }
+}

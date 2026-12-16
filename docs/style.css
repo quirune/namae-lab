@@ -21,3 +21,8 @@ header a.wordmark,header a.quiet{text-decoration:none;display:block}
 .group-choices .option-copy{min-width:0}
 .group-choices .option-copy>span{font-size:17px;letter-spacing:.025em;line-height:1.7}
 @media(min-width:480px){.group-choices{grid-template-columns:1fr 1fr;column-gap:12px}.group-choices .option-copy>span{font-size:15px}}
+
+/* 12 months in a compact, easy tap grid. */
+.month-choices{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line)}
+.month-choices .option{justify-content:center;min-height:57px;border-right:1px solid var(--line);padding:10px 4px;text-align:center}
+.month-choices .option:after{content:none}

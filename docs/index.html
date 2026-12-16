@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fffdf9">
 <meta name="description" content="名前の統計をもとに、あなたの下の名前を推理するクイズ。">
 <title>名の推理室</title>
-<link rel="stylesheet" href="style.css?rev=easy-20261216">
+<link rel="stylesheet" href="style.css?rev=statistical-20261216">
 </head>
 <body>
 <div class="page">
@@ -14,16 +14,17 @@
 <footer><button type="button" class="footer-link" id="privacy">出典・プライバシー</button><span>quirune.</span></footer>
 </div>
 <template id="legal-content"><section class="info legal"><h1>データ・ライセンスとプライバシー</h1>
-<p>公開版のモデルは、日本人姓名辞書、JMnedict、KANJIDIC2、KRADFILE、国立国会図書館典拠データ・Wikidata由来の集計から構築しています。</p>
+<p>読み候補と表記の推定には日本人姓名辞書、JMnedict、KANJIDIC2を使用し、出生年代・性別・出生月の傾向にはWikidataの集計を使用しています。</p>
 <h2>JMnedict・KANJIDIC2 / EDRDG</h2><p>JMnedict/ENAMDICT は James William Breen と Electronic Dictionary Research and Development Group（EDRDG）の辞書資料です。2026年12月15日版を <a href="https://github.com/scriptin/jmdict-simplified">jmdict-simplified</a> の変換データから取得し、名として分類された読みを抽出、ひらがなに正規化、集約し、他のデータと混合して推定重みを生成しています。実際の人数を表す辞書ではありません。KANJIDIC2（2026年12月15日版、EDRDG）から漢字の代表的な画数を取得し、辞書の読み・表記の組み合わせと集約して質問用の分布を作成しました。</p>
-<p>漢字の部品に関する質問には、Michael Raine、James Breen、EDRDG の <a href="https://jmdict.org/krad/kradinf.html">KRADFILE</a>（CC BY-SA 4.0）を利用しています。<a href="https://github.com/bagustris/kanji-data/blob/af4665517f8831abdafdab7c20b77c455cfa61f9/radicals/kradfile">取得元・固定版</a>の漢字と部品の対応を、名前の表記辞書と突き合わせて読みごとの分布に集約しました。異体字や字体によって見え方は異なります。</p>
+
 <p>このサイトの派生モデル <a href="data/manifest.json">派生データのファイル一覧</a> は <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> で提供します。元辞書の著作権を主張しません。</p><p><a href="https://www.edrdg.org/jmdict/edict.html">辞書の説明（EDRDG）</a> · <a href="https://www.edrdg.org/edrdg/licence.html">EDRDG利用条件</a> · <a href="licenses/edrdg-licence.html">利用条件の保存版</a></p>
 <h2>Japanese Personal Name Dataset</h2><p>shuheilocale, <a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（MIT）。読み候補、人気サブセット、年代別集計を使用。<a href="licenses/shuheilocale-MIT.txt">MITライセンス全文</a>。年代集計には下記の典拠データ・Wikidataの情報が含まれます。</p>
-<h2>Web NDL Authorities / Wikidata</h2><p>国立国会図書館 <a href="https://id.ndl.go.jp/auth/ndla">Web NDL Authorities</a>（<a href="https://id.ndl.go.jp/information/use/">利用条件</a>）および <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata（CC0）</a> 由来の読み×出生年代集計を使用しています。KANJIDIC2の画数は代表値を使用し、異体字等では実際の表記と一致しない場合があります。追加のWikidata集計は2026年12月16日に作成し、3カウント未満のセルは除外しました。両集計には同じ人物の情報が重複する可能性があるため、人数を合算していません。一般人口を代表する標本ではありません。</p>
+<h2>Web NDL Authorities / Wikidata</h2><p>国立国会図書館 <a href="https://id.ndl.go.jp/auth/ndla">Web NDL Authorities</a> 由来の辞書データと <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata（CC0）</a> を利用。出生月が判明している記録のみを、2026年12月16日に名前の読み、出生年代、性別、出生月ごとに集計しました。学習用と評価用はWikidataの識別子末尾によって事前に分割し、氏名や識別子は収録していません。著名人などの記録に偏っており、一般人口を代表しません。</p>
 <h2>精度検証用データ（公開モデルには不使用）</h2><p>Bond, Francis &amp; Barešová, Ivona (2026). Japanese Given Names: Data, Analysis, and Interactive Resources. <a href="https://doi.org/10.5281/zenodo.18591986">Zenodo</a>。ベビーカレンダー（株式会社ベビーカレンダー）の公開研究集計は精度検証のみに使用し、原データや同データで学習した重みを公開モデルに入れていません。</p>
+<p>月別人気名は、<a href="https://corp.baby-calendar.jp/wp-content/uploads/2025/07/202506_nameranking_babycalendar.pdf">ベビーカレンダーの月間名付け調査</a>を研究目的で確認しました。Ogihara (2020, <a href="https://doi.org/10.1186/s13104-020-05409-3">論文</a>; 2025, <a href="https://doi.org/10.1016/j.dib.2025.111497">論文</a>) の2004〜2024年の集計も研究目的で確認しています。これらの月別・近年出生名の研究用集計は公開モデルの学習には使用していません。</p>
 <h2>プライバシー</h2><p>回答と推定はブラウザ内で処理し、回答・名前・年代・性別をサーバーへ送信したり、アプリ内に永続保存したりしません。アカウント登録や入力フォーム、広告トラッキングも実装していません。ホスティングサービスの通常のアクセス記録は別途発生する場合があります。外部の出典リンクを開く場合は各サイトの取り扱いに従います。</p>
 <h2>免責と更新</h2><p>すべての読みを網羅するものではなく、正答を保証しません。辞書更新は毎月確認・取得し、検証のうえ再ビルドする運用手順をソースに用意しています。</p></section></template>
 <noscript>このクイズにはJavaScriptが必要です。</noscript>
-<script src="engine.js?rev=easy-20261216"></script><script src="app.js?rev=easy-20261216"></script>
+<script src="stats-engine.js?rev=statistical-20261216"></script><script src="app.js?rev=statistical-20261216"></script>
 </body>
 </html>

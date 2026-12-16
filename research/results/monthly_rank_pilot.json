@@ -1,0 +1,33 @@
+{
+  "train_2024_entries": 229,
+  "test_2025_entries": 261,
+  "files": 23,
+  "unique_training_readings": 55,
+  "scores": {
+    "2": {
+      "total": 261,
+      "top1": 24,
+      "top5": 90,
+      "coverage": 245
+    },
+    "3": {
+      "total": 261,
+      "top1": 22,
+      "top5": 95,
+      "coverage": 245
+    },
+    "4": {
+      "total": 261,
+      "top1": 39,
+      "top5": 139,
+      "coverage": 245
+    },
+    "5": {
+      "total": 261,
+      "top1": 85,
+      "top5": 221,
+      "coverage": 245
+    }
+  },
+  "caveat": "Unweighted listed spelling entries with a single predominant reading, popular names only; not population accuracy; research only."
+}

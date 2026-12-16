@@ -1,0 +1,13 @@
+SELECT ?yearband ?gender ?reading ?month ?fold (COUNT(DISTINCT ?p) AS ?count) WHERE {
+  ?p wdt:P27 wd:Q17; wdt:P1814 ?kana; wdt:P21 ?gender; p:P569 ?stmt.
+  ?stmt a wikibase:BestRank; psv:P569 ?time.
+  ?time wikibase:timeValue ?birth; wikibase:timePrecision ?precision.
+  VALUES ?gender {wd:Q6581097 wd:Q6581072}
+  FILTER(?precision >= 10 && ?birth >= "1900-01-01T00:00:00Z"^^xsd:dateTime && ?birth < "2027-01-01T00:00:00Z"^^xsd:dateTime)
+  BIND(REPLACE(STR(?kana), "[　]+", " ") AS ?normalized)
+  FILTER(REGEX(?normalized, "^[ぁ-ゖァ-ヶー]+ [ぁ-ゖァ-ヶー]+$"))
+  BIND(STRAFTER(?normalized," ") AS ?reading)
+  BIND(IF(YEAR(?birth)<1970,1960,IF(YEAR(?birth)<2000,FLOOR(YEAR(?birth)/10)*10,FLOOR(YEAR(?birth)/5)*5)) AS ?yearband)
+  BIND(MONTH(?birth) AS ?month)
+  BIND(IF(REGEX(STR(?p),"[89]$"),"test","train") AS ?fold)
+} GROUP BY ?yearband ?gender ?reading ?month ?fold

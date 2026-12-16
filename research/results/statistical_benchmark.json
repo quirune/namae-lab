@@ -1,0 +1,309 @@
+{
+  "source": "Wikidata CC0; observed month precision >=10, Japanese nationality, Japanese kana, gender; entity QID ending 8/9 test; observations not unique-person counts",
+  "audit": {
+    "test": 23368,
+    "test_cells": 16377,
+    "train": 93348,
+    "train_cells": 44746
+  },
+  "candidates": 35705,
+  "all_month": {
+    "none": {
+      "total": 23368,
+      "top1": 465,
+      "top5": 1651,
+      "rareTotal": 2986,
+      "rareTop1": 0,
+      "rareTop5": 0,
+      "byEra": {
+        "0": {
+          "total": 12166,
+          "top1": 272,
+          "top5": 837,
+          "rareTotal": 1867,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "1": {
+          "total": 3314,
+          "top1": 63,
+          "top5": 255,
+          "rareTotal": 316,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "2": {
+          "total": 4038,
+          "top1": 62,
+          "top5": 288,
+          "rareTotal": 311,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "3": {
+          "total": 3077,
+          "top1": 60,
+          "top5": 232,
+          "rareTotal": 352,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "4": {
+          "total": 629,
+          "top1": 7,
+          "top5": 32,
+          "rareTotal": 109,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "5": {
+          "total": 137,
+          "top1": 1,
+          "top5": 7,
+          "rareTotal": 26,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "6": {
+          "total": 4,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 4,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "7": {
+          "total": 3,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 1,
+          "rareTop1": 0,
+          "rareTop5": 0
+        }
+      }
+    },
+    "pooled": {
+      "total": 23368,
+      "top1": 493,
+      "top5": 1644,
+      "rareTotal": 2986,
+      "rareTop1": 0,
+      "rareTop5": 0,
+      "byEra": {
+        "0": {
+          "total": 12166,
+          "top1": 279,
+          "top5": 840,
+          "rareTotal": 1867,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "1": {
+          "total": 3314,
+          "top1": 68,
+          "top5": 248,
+          "rareTotal": 316,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "2": {
+          "total": 4038,
+          "top1": 75,
+          "top5": 286,
+          "rareTotal": 311,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "3": {
+          "total": 3077,
+          "top1": 62,
+          "top5": 228,
+          "rareTotal": 352,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "4": {
+          "total": 629,
+          "top1": 9,
+          "top5": 35,
+          "rareTotal": 109,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "5": {
+          "total": 137,
+          "top1": 0,
+          "top5": 7,
+          "rareTotal": 26,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "6": {
+          "total": 4,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 4,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "7": {
+          "total": 3,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 1,
+          "rareTop1": 0,
+          "rareTop5": 0
+        }
+      }
+    },
+    "local": {
+      "total": 23368,
+      "top1": 469,
+      "top5": 1546,
+      "rareTotal": 2986,
+      "rareTop1": 0,
+      "rareTop5": 0,
+      "byEra": {
+        "0": {
+          "total": 12166,
+          "top1": 272,
+          "top5": 822,
+          "rareTotal": 1867,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "1": {
+          "total": 3314,
+          "top1": 52,
+          "top5": 216,
+          "rareTotal": 316,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "2": {
+          "total": 4038,
+          "top1": 76,
+          "top5": 265,
+          "rareTotal": 311,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "3": {
+          "total": 3077,
+          "top1": 63,
+          "top5": 207,
+          "rareTotal": 352,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "4": {
+          "total": 629,
+          "top1": 6,
+          "top5": 30,
+          "rareTotal": 109,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "5": {
+          "total": 137,
+          "top1": 0,
+          "top5": 6,
+          "rareTotal": 26,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "6": {
+          "total": 4,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 4,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "7": {
+          "total": 3,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 1,
+          "rareTop1": 0,
+          "rareTop5": 0
+        }
+      }
+    },
+    "tempered": {
+      "total": 23368,
+      "top1": 478,
+      "top5": 1640,
+      "rareTotal": 2986,
+      "rareTop1": 0,
+      "rareTop5": 0,
+      "byEra": {
+        "0": {
+          "total": 12166,
+          "top1": 277,
+          "top5": 855,
+          "rareTotal": 1867,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "1": {
+          "total": 3314,
+          "top1": 62,
+          "top5": 234,
+          "rareTotal": 316,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "2": {
+          "total": 4038,
+          "top1": 73,
+          "top5": 273,
+          "rareTotal": 311,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "3": {
+          "total": 3077,
+          "top1": 60,
+          "top5": 239,
+          "rareTotal": 352,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "4": {
+          "total": 629,
+          "top1": 6,
+          "top5": 32,
+          "rareTotal": 109,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "5": {
+          "total": 137,
+          "top1": 0,
+          "top5": 7,
+          "rareTotal": 26,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "6": {
+          "total": 4,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 4,
+          "rareTop1": 0,
+          "rareTop5": 0
+        },
+        "7": {
+          "total": 3,
+          "top1": 0,
+          "top5": 0,
+          "rareTotal": 1,
+          "rareTop1": 0,
+          "rareTop5": 0
+        }
+      }
+    }
+  },
+  "paired": {}
+}

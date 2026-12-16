@@ -1,0 +1,32 @@
+{
+  "table_rows": 1017,
+  "table_aggregate_count": 11961,
+  "table_unique_readings": 195,
+  "scores": {
+    "old_prior": {
+      "total": 1200,
+      "top1": 8,
+      "top5": 74,
+      "rareTotal": 240,
+      "rareTop1": 0,
+      "rareTop5": 0
+    },
+    "wikidata_prior": {
+      "total": 1200,
+      "top1": 40,
+      "top5": 119,
+      "rareTotal": 240,
+      "rareTop1": 0,
+      "rareTop5": 0
+    },
+    "meiji_research": {
+      "total": 1200,
+      "top1": 40,
+      "top5": 145,
+      "rareTotal": 240,
+      "rareTop1": 0,
+      "rareTop5": 1
+    }
+  },
+  "caveat": "Listed common-name counts only. Four questions, no birth month in the independent test dataset. Research-only model."
+}
