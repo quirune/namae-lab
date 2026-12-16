@@ -1,0 +1,71 @@
+{
+  "retrieved_date": "2026-12-16",
+  "repository_commit": "60304d7de275b10d7c584b40ce935b9b8e0d1195",
+  "files": [
+    {
+      "filename": "first_name_man_org.csv",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/japanese_personal_name_dataset/dataset/first_name_man_org.csv",
+      "sha256": "46769640f0df2e5a0a1bf49378d23ca75b4e3f45b3d19cd2c812809b33f71349",
+      "bytes": 650225,
+      "kind": "dictionary"
+    },
+    {
+      "filename": "first_name_woman_org.csv",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/japanese_personal_name_dataset/dataset/first_name_woman_org.csv",
+      "sha256": "6de84eb9255a28ed5e52b2c1fa039e03b60f487ad419ce1c2675043cda681c95",
+      "bytes": 361207,
+      "kind": "dictionary"
+    },
+    {
+      "filename": "first_name_man_opti.csv",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/japanese_personal_name_dataset/dataset/first_name_man_opti.csv",
+      "sha256": "b786cdda15d733f2ff0a1c06034e27158c696bc6c337493a574fa8260beb20b1",
+      "bytes": 229283,
+      "kind": "dictionary"
+    },
+    {
+      "filename": "first_name_woman_opti.csv",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/japanese_personal_name_dataset/dataset/first_name_woman_opti.csv",
+      "sha256": "fdaf0f25d3dc7e3950c0a7e815bdf7a468ce206640fbcf1b52b4953c9bf74d0f",
+      "bytes": 100508,
+      "kind": "dictionary"
+    },
+    {
+      "filename": "birth_decades.csv",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/qa/metadata/birth_decades.csv",
+      "sha256": "70e01c31e57caaba2ae74cd6f4c1577882dca3997d73c69283c611ed07efbadd",
+      "bytes": 1763728,
+      "kind": "proxy"
+    },
+    {
+      "filename": "LICENSE.dictionary",
+      "url": "https://raw.githubusercontent.com/shuheilocale/japanese-personal-name-dataset/60304d7de275b10d7c584b40ce935b9b8e0d1195/LICENSE",
+      "sha256": "b9a831df0c685c5dca6e8da96cf1a3edfd2695cdbb02b90dcc7310b00254c5e6",
+      "bytes": 1069,
+      "kind": "license"
+    },
+    {
+      "filename": "jmnedict.tgz",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261215195728/jmnedict-all-3.6.2%2B20261215195728.json.tgz",
+      "sha256": "51f521e84678b17c3185c0bc496ca30e79e0f61541922c5146c9e4ae80a9125b",
+      "bytes": 13453455,
+      "kind": "dictionary",
+      "release": "3.6.2+20261215195728"
+    },
+    {
+      "filename": "kanjidic2.tgz",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261215195728/kanjidic2-en-3.6.2%2B20261215195728.json.tgz",
+      "sha256": "4d5abd1489a277395cff89946e82211a4dedf10f72aaf1e5cd732109d32ff9b8",
+      "bytes": 1253441,
+      "kind": "dictionary",
+      "release": "3.6.2+20261215195728"
+    }
+  ],
+  "repository_tree": "4b86ec3ad6f0677c32b0a614f29b294596855b4f",
+  "wikidata": {
+    "filename": "data/raw/wd_names.csv",
+    "date": "2026-12-16",
+    "sha256": "8920e90123f474bcd6f44f1dab151a9653237722506419750e4fed16d81fdc04",
+    "query": "data/raw/wd_query.rq"
+  }
+}

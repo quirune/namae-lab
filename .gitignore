@@ -1,0 +1,10 @@
+__pycache__/
+research/data/raw/*
+!research/data/raw/wd_names.csv
+!research/data/raw/wd_query.rq
+research/data/derived/*
+research/evaluation/validation_private.json
+*.pyc
+research/evaluation/paired_private.json
+docs/model.json
+docs/orthography.json

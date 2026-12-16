@@ -1,0 +1,12 @@
+SELECT ?decade ?gender ?reading (COUNT(DISTINCT ?p) AS ?count) WHERE {
+  ?p wdt:P27 wd:Q17; wdt:P1814 ?kana; wdt:P569 ?birth; wdt:P21 ?gender.
+  VALUES ?gender { wd:Q6581097 wd:Q6581072 }
+  FILTER (?birth >= "1980-01-01T00:00:00Z"^^xsd:dateTime && ?birth < "2027-01-01T00:00:00Z"^^xsd:dateTime)
+  BIND(REPLACE(STR(?kana), "[　]+", " ") AS ?normalized)
+  FILTER(REGEX(?normalized, "^[ぁ-ゖァ-ヶー]+ [ぁ-ゖァ-ヶー]+$"))
+  BIND(STRAFTER(?normalized," ") AS ?reading)
+  BIND(FLOOR(YEAR(?birth)/10)*10 AS ?decade)
+}
+GROUP BY ?decade ?gender ?reading
+HAVING (COUNT(DISTINCT ?p) >= 3)
+ORDER BY ?decade ?gender ?reading
