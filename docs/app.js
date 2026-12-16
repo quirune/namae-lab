@@ -13,7 +13,7 @@ async function packed(key,manifest){
 }
 try{
  const manifest=await (await fetch('data/manifest.json')).json();
- [data,orth,bench]=await Promise.all([packed('model',manifest),packed('orthography',manifest),fetch('benchmark.json').then(r=>r.json())]);prepared=E.prepare(data,orth)
+ [data,orth,bench]=await Promise.all([packed('model',manifest),packed('orthography',manifest),fetch('benchmark.json?rev=116a8de').then(r=>r.json())]);prepared=E.prepare(data,orth)
 }catch(err){app.replaceChildren(node('p','データを読み込めませんでした。最新のブラウザで再読み込みしてください。','wait'));btn(app,'もう一度読み込む','primary',()=>location.reload());return}
 let history=[],current=location.hash==='#about'?'info':location.hash==='#privacy'?'privacy':'intro',previous='intro',limit=5,run=0,feedback='',correct=false,correctName='',rejected=new Set(),drafts=new Map();
 const jump=()=>window.scrollTo({top:0,behavior:'auto'});
