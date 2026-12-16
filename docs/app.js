@@ -15,12 +15,12 @@ try{
  const manifest=await (await fetch('data/manifest.json')).json();
  [data,orth,bench]=await Promise.all([packed('model',manifest),packed('orthography',manifest),fetch('benchmark.json').then(r=>r.json())]);prepared=E.prepare(data,orth)
 }catch(err){app.replaceChildren(node('p','データを読み込めませんでした。最新のブラウザで再読み込みしてください。','wait'));btn(app,'もう一度読み込む','primary',()=>location.reload());return}
-let history=[],current=location.hash==='#about'?'info':'intro',previous='intro',limit=5,run=0,feedback='',correct=false,rejected=new Set();
+let history=[],current=location.hash==='#about'?'info':location.hash==='#privacy'?'privacy':'intro',previous='intro',limit=5,run=0,feedback='',correct=false,correctName='',rejected=new Set(),drafts=new Map();
 const jump=()=>window.scrollTo({top:0,behavior:'auto'});
-function route(about=false){window.history.replaceState(null,'',location.pathname+location.search+(about?'#about':''))}
-function home(){history=[];rejected.clear();route();limit=5;current='intro';feedback='';correct=false;render();jump()}
-function play(){history=[];rejected.clear();route();limit=5;current='game';feedback='';correct=false;render();jump()}
-function answer(q,a){history.push({q,a});current='game';feedback='';correct=false;render();jump()}
+function route(view='intro'){window.history.replaceState(null,'',location.pathname+location.search+(view==='info'?'#about':view==='privacy'?'#privacy':''))}
+function home(){history=[];rejected.clear();drafts.clear();route();limit=5;current='intro';feedback='';correct=false;render();jump()}
+function play(){history=[];rejected.clear();drafts.clear();route();limit=5;current='game';feedback='';correct=false;render();jump()}
+function answer(q,a){drafts.set(q,a);history.push({q,a});current='game';feedback='';correct=false;render();jump()}
 function back(){history.pop();rejected.clear();if(history.length<5)limit=5;current=history.length?'game':'intro';feedback='';correct=false;render();jump()}
 function state(){
  let cs=E.prior(data,prepared,history.find(x=>x.q==='era')?.a||null,history.find(x=>x.q==='gender')?.a||null),used=[];
@@ -44,23 +44,23 @@ function question(q,cs){
  const h=node('h1',title);h.tabIndex=-1;s.append(progress,rule,h,node('p',hint,'hint'));
  const choices=node('div',undefined,'choices');
  if(E.multi[q]){
-   let mask=0;const selected=E.multi[q];const buttons=[];
-   selected.forEach(([lab,example],j)=>{const b=btn(choices,'','option multi-option',()=>{mask^=2**j;b.setAttribute('aria-pressed',String(!!(mask&2**j)));next.textContent=mask?'次へ':'該当なしで進む'});b.setAttribute('aria-pressed','false');const words=node('span',undefined,'option-copy');words.append(node('span',lab),node('small',example));const tick=node('span','✓','tick');tick.setAttribute('aria-hidden','true');b.append(words,tick);buttons.push(b)});
-   s.append(choices);const next=btn(s,'該当なしで進む','primary choose-next',()=>answer(q,mask));
+   let mask=drafts.get(q)??0;const selected=E.multi[q];const buttons=[];
+   selected.forEach(([lab,example],j)=>{const b=btn(choices,'','option multi-option',()=>{mask^=2**j;drafts.set(q,mask);b.setAttribute('aria-pressed',String(!!(mask&2**j)));next.textContent=mask?'次へ':'該当なしで進む'});b.setAttribute('aria-pressed',String(!!(mask&2**j)));const words=node('span',undefined,'option-copy');words.append(node('span',lab),node('small',example));const tick=node('span','✓','tick');tick.setAttribute('aria-hidden','true');b.append(words,tick);buttons.push(b)});
+   s.append(choices);const next=btn(s,mask?'次へ':'該当なしで進む','primary choose-next',()=>answer(q,mask));
  }else{for(const [id,lab] of opts)btn(choices,lab,'option',()=>answer(q,id));s.append(choices);}
  const controls=node('div',undefined,'controls');if(step>0)btn(controls,'前に戻る','',back);btn(controls,'わからない・答えない','skip',()=>answer(q,null));s.append(controls);
  app.replaceChildren(s);h.focus({preventScroll:true})
 }
 function result(cs){
  const sorted=E.ranking(cs),s=node('section',undefined,'result');
- s.append(node('div',sorted.length?'あなたの名前は…':'推理できませんでした','label'),node('h1',sorted[0]?.n||'？','guess'));
- if(sorted.length)s.append(node('p','どうでしょう？'));
+ s.append(node('div',sorted.length?'あなたの名前は…':'推理できませんでした','label'),node('h1',(correct?correctName:sorted[0]?.n)||'？','guess'));
+ if(sorted.length&&!correct)s.append(node('p','どうでしょう？'));
  if(sorted.length){
-   const ctl=node('div',undefined,'twocol');btn(ctl,'当たり！','primary',()=>{feedback='やった！ 当たりました。';correct=true;drawResult(cs)});btn(ctl,'違う','secondary',()=>{rejected.add(sorted[0].n);feedback='もう少し推理してみます。';correct=false;drawResult(cs.filter(c=>!rejected.has(c.n)))});s.append(ctl);
+   if(!correct){const ctl=node('div',undefined,'twocol');btn(ctl,'当たり！','primary',()=>{feedback='やった！ 当たりました。';correctName=sorted[0].n;correct=true;drawResult(cs)});btn(ctl,'違う','secondary',()=>{rejected.add(sorted[0].n);feedback='もう少し推理してみます。';correct=false;drawResult(cs.filter(c=>!rejected.has(c.n)))});s.append(ctl);}
    if(feedback)s.append(node('div',feedback,'notice'));
    if(!correct&&history.length<11&&history.length>=5&&cs.length>1&&E.choose(data,cs,history.filter(x=>!['era','gender'].includes(x.q)).map(x=>x.q),'balanced',9))btn(s,'追加の3問で再推理','primary more',()=>{limit=Math.min(11,history.length+3);feedback='';current='game';render();jump()});
-   if(sorted.length>1){const alt=node('div',undefined,'others');alt.append(node('h2','ほかに考えられる名前'));
-      sorted.slice(1,5).forEach((x,i)=>{const b=btn(alt,'','',()=>{feedback=x.n+' だったんですね！';correct=true;drawResult(cs)});b.append(node('span',(i+2)+'位'),node('strong',x.n),node('span','これが正解'))});s.append(alt)}
+   if(!correct&&sorted.length>1){const alt=node('div',undefined,'others');alt.append(node('h2','ほかに考えられる名前'));
+      sorted.slice(1,5).forEach((x,i)=>{const b=btn(alt,'','',()=>{feedback=x.n+' だったんですね！';correctName=x.n;correct=true;drawResult(cs)});b.append(node('span',(i+2)+'位'),node('strong',x.n),node('span','これが正解'))});s.append(alt)}
  }else s.append(node('p','辞書にない読みや、回答が異なる場合は見つけられないことがあります。'));
  btn(s,'回答を変更する','text-button',back);s.append(document.createTextNode('　'));btn(s,'もう一度遊ぶ','text-button',play);app.append(s);
 }
@@ -75,10 +75,12 @@ function info(){
  el.append(node('h1','このサイトについて'),node('p','日本語の名前の「読み」を推理するクイズです。文字を1つずつ尋ねるのではなく、年代・名前全体の音・漢字表記の傾向を使います。'));
  el.append(node('h2','利用しているデータ'),node('p',fmt(a.unique_model_readings)+'種類の読み、'+fmt(orth.audit.dictionary_pairs)+'通りの辞書上の読みと表記の組み合わせ。JMnedict・KANJIDIC2・日本人姓名辞書・NDL/Wikidata由来の集計を使用しています。'));
  el.append(node('h2','精度について'),node('p','名前の一文字ずつを尋ねず、全体の響きと表記の特徴を使って候補を絞ります。推定は辞書と統計に基づくもので、実際の利用者の正答率や母集団の頻度を保証しません。'));
- if(bench.paired){const p=bench.paired,t=node('table'),h=node('tr');['質問数','1位','5位以内'].forEach(x=>h.append(node('th',x)));t.append(h);for(const [label,b] of [['5問',p.five],['最大8問',p.eight],['最大11問',p.eleven]])if(b){let r=node('tr');r.append(node('td',label),node('td',(100*b.top1/b.total).toFixed(1)+'%'),node('td',(100*b.top5/b.total).toFixed(1)+'%'));t.append(r)}el.append(node('p','表記と読みの両方がある研究データから、出現数に応じて無作為抽出した'+fmt(p.sampleSize)+'件での模擬回答（複数選択を含む）。追加質問の結果は、それ以前に表示した正解も含む累積値です。'),t)}
+ if(bench.paired){const p=bench.paired,t=node('table'),h=node('tr');['質問数','1位','5位以内'].forEach(x=>h.append(node('th',x)));t.append(h);for(const [label,b] of [['5問',p.five],['最大8問',p.eight],['最大11問',p.eleven]])if(b){let r=node('tr');r.append(node('td',label),node('td',(100*b.top1/b.total).toFixed(1)+'%'),node('td',(100*b.top5/b.total).toFixed(1)+'%'));t.append(r)}el.append(node('p','表記と読みの両方がある研究データから、出現数に応じて無作為抽出した'+fmt(p.sampleSize)+'件での模擬回答（複数選択を含む）。追加質問の結果は、それ以前に表示した正解も含む累積値です。'),t);if(p.eleven?.rareTotal)el.append(node('p','研究データで5回以下しか出現しなかった読み（'+fmt(p.eleven.rareTotal)+'件）では、最大11問で5位以内 '+(100*p.eleven.rareTop5/p.eleven.rareTotal).toFixed(1)+'% でした。実利用者での正答率ではありません。'))}
  el.append(node('h2','プライバシー'),node('p','回答は端末内だけで処理し、保存・送信しません。'));
  app.append(el);
 }
-function render(){const t=++run;app.replaceChildren();if(current==='intro')intro();else if(current==='info')info();else game(t)}
-document.querySelector('#home').onclick=home;document.querySelector('#method').onclick=()=>{if(current==='info'){current=previous;route()}else{previous=current;current='info';route(true)}render();jump()};render();
+function legal(){app.append(document.querySelector('#legal-content').content.cloneNode(true))}
+function render(){const t=++run;app.replaceChildren();document.querySelector('#method').setAttribute('aria-pressed',String(current==='info'));document.querySelector('#privacy').setAttribute('aria-pressed',String(current==='privacy'));if(current==='intro')intro();else if(current==='info')info();else if(current==='privacy')legal();else game(t)}
+function showInfo(view){if(current===view){current=previous;route(current)}else{if(current!=='info'&&current!=='privacy')previous=current;current=view;route(view)}render();jump()}
+document.querySelector('#home').onclick=home;document.querySelector('#method').onclick=()=>showInfo('info');document.querySelector('#privacy').onclick=()=>showInfo('privacy');render();
 })();

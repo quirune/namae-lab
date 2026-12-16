@@ -26,9 +26,20 @@ const NameEngine=(()=>{
       /[らりるれろやゆよわをゃゅょ]/.test(n),
       /[あいうえお]/.test(n)
     ];
+    const shapeFlags=[
+      /[かきくけこがぎぐげご]/.test(n),
+      /[たちつてとだぢづでど]/.test(n),
+      /[さしすせそざじずぜぞ]/.test(n),
+      /[はひふへほばびぶべぼぱぴぷぺぽ]/.test(n),
+      /[なにぬねのまみむめもん]/.test(n),
+      /[らりるれろやゆよわをゃゅょ]/.test(n),
+      /[あいうえお]/.test(n)
+    ];
+    const mouthFlags=[0,1,2,3,4].map(x=>v.includes(x));
+    const movementFlags=[v.some((x,i)=>i>0&&[0,4].includes(x)&&![0,4].includes(v[i-1])),v.some((x,i)=>i>0&&![0,4].includes(x)&&[0,4].includes(v[i-1])),v.some((x,i)=>i>0&&v[i-1]===x),moras.length<=2,moras.length>=4];
     const rhythmFlags=[moras.length<=2,moras.length>=4,dv<=1,dv>=3,repeatVowel,v.length>=2&&v[0]===v.at(-1),a>other,other>a];
     return {
-      sound_traits:bitmask(soundFlags),tone_profile:bitmask(toneFlags),rhythm_profile:bitmask(rhythmFlags),
+      speech_profile:bitmask(shapeFlags),mouth_profile:bitmask(mouthFlags),movement_profile:bitmask(movementFlags),sound_traits:bitmask(soundFlags),tone_profile:bitmask(toneFlags),rhythm_profile:bitmask(rhythmFlags),
       mora_band:moras.length<=2?'2拍以下':moras.length===3?'3拍':moras.length===4?'4拍':'5拍以上',
       voiced:voiced&&semi?'両方ある':voiced?'濁音がある':semi?'半濁音がある':'どちらもない',
       special:count>1?'複数ある':special[0]?'鼻に抜ける音（ん）':special[1]?'詰まる音（っ）':special[2]?'小さい文字の音':special[3]?'長音符（ー）':'特にない',
@@ -45,13 +56,36 @@ const NameEngine=(()=>{
     };
   }
   const multi={
+    speech_profile:[
+      ['舌の奥で弾ける音','か・が の仲間'],
+      ['舌先で弾ける音','た・だ の仲間'],
+      ['息がすれる音','さ・ざ の仲間'],
+      ['息・唇で作る音','は・ば・ぱ の仲間'],
+      ['鼻に響く音','な・ま・ん の仲間'],
+      ['軽く流れる音','ら・や・わ の仲間（小さいゃ・ゅ・ょも含む）'],
+      ['母音だけの音','あ・い・う・え・お']
+    ],
+    mouth_profile:[
+      ['あの響き','か・さ・た・な・は など'],
+      ['いの響き','き・し・ち・に・ひ など'],
+      ['うの響き','く・す・つ・ぬ・ふ など'],
+      ['えの響き','け・せ・て・ね・へ など'],
+      ['おの響き','こ・そ・と・の・ほ など']
+    ],
+    movement_profile:[
+      ['途中で「あ・お」の響きに変わる','例：りな（い→あ）、ひろ（い→お）'],
+      ['途中で「い・う・え」の響きに変わる','例：あき（あ→い）、こゆき（お→う）'],
+      ['同じ母音が続く','例：みき'],
+      ['短い響き（2拍以下）','例：あい'],
+      ['長い響き（4拍以上）','例：さくらこ']
+    ],
     sound_traits:[
       ['濁った音がある','が・ざ・だ・ば など'],
       ['半濁音がある','ぱ・ぴ・ぷ・ぺ・ぽ'],
       ['「ん」がある','鼻に抜ける音'],
       ['小さい「っ」がある','詰まる音'],
       ['小さい文字がある','ゃ・ゅ・ょ など（っ以外）'],
-      ['伸ばすような音がある','ゆう、めい、こう、長音符（ー）など'],
+      ['伸ばすような音がある','ゆう・めい・こう・長音符（ー）など。同じ母音の直後のあいうえおも含む'],
       ['同じひらがなを繰り返す','例：ななみ']
     ],
     tone_profile:[
@@ -73,6 +107,9 @@ const NameEngine=(()=>{
     ]
   };
   const questions={
+    speech_profile:['名前に含まれる音はどんな種類？','名前全体で、当てはまる音のグループをすべて選んでください。音の順番は関係ありません。',multi.speech_profile.map(x=>x[0])],
+    mouth_profile:['名前全体にどんな母音の響きがある？','名前全体で含まれる響きを選んでください。きゃは「あ」、きゅは「う」、きょは「お」。ん・っは数えません。',multi.mouth_profile.map(x=>x[0])],
+    movement_profile:['声に出したとき、響きはどう変わる？','名前の途中で、い・う・えの響きと、あ・おの響きが入れ替わるところがあれば選んでください。',multi.movement_profile.map(x=>x[0])],
     sound_traits:['名前の発音にどんな特徴がある？','当てはまるものをすべて選んでください。',multi.sound_traits.map(x=>x[0])],
     tone_profile:['名前にはどんな響きが含まれる？','順番は関係ありません。当てはまるものをすべて選んでください。',multi.tone_profile.map(x=>x[0])],
     rhythm_profile:['名前全体の響きはどんな感じ？','当てはまるものをすべて選んでください。小さいゃ・ゅ・ょは前の音と一緒に数えます。',multi.rhythm_profile.map(x=>x[0])],
@@ -95,16 +132,16 @@ const NameEngine=(()=>{
     repeat_vowel:['繰り返される母音はある？','例：はるかは あ の響きが2回あります。',['ある','ない']],
     rhyme:['最初と最後の母音は同じ響き？','例：はるかは は と か が同じ あ の響き。',['同じ母音','違う母音','比較できない']],
   };
-  const excludes={sound_traits:['voiced','special','repeat_sound'],tone_profile:['nasal_family','glide_family','vowel_only'],rhythm_profile:['mora_band','vowel_variety','vowel_balance','repeat_vowel','rhyme']};
+  const excludes={speech_profile:['tone_profile','nasal_family','glide_family','vowel_only'],mouth_profile:['vowel_variety'],movement_profile:['mora_band'],sound_traits:['voiced','special','repeat_sound'],tone_profile:['nasal_family','glide_family','vowel_only'],rhythm_profile:['mora_band','vowel_variety','vowel_balance','repeat_vowel','rhyme']};
   const family={script:'writing',kanji_count:'writing',strokes:'strokes',max_strokes:'strokes',repeat_vowel:'vowel_repetition',vowel_variety:'vowel_repetition',vowel_balance:'vowel_balance',rhyme:'rhyme'};
-  const cost={sound_traits:.78,tone_profile:.88,rhythm_profile:.68,strokes:.82,max_strokes:.78,vowel_variety:.80,vowel_balance:.78,repeat_vowel:.84,rhyme:.82,nature:.95,virtue:.92};
+  const cost={speech_profile:.79,mouth_profile:.98,movement_profile:.67,sound_traits:.78,tone_profile:.88,rhythm_profile:.68,strokes:.82,max_strokes:.78,vowel_variety:.80,vowel_balance:.78,repeat_vowel:.84,rhyme:.82,nature:.95,virtue:.92};
   const ortho=new Set(['script','kanji_count','strokes','max_strokes','nature','virtue','kanji_repeat']);
   const softness=.06;
   function prepare(data,orth){return data.names.map(([n,w])=>{const o={}; const d=orth.distribution[n];if(d)orth.keys.forEach((q,i)=>{o[q]=Object.fromEntries(d[i])});return {n,w,f:features(n),o}})}
   function prior(data,prepared,era,gender){const es=era?data.eras.map(x=>x[0]).indexOf(era):null,gs=gender?['male','female'].indexOf(gender):null;const ix=[];for(let e=0;e<data.eras.length;e++)for(let g=0;g<2;g++)if((es===null||es===e)&&(gs===null||gs===g))ix.push(e*2+g);return prepared.map(x=>{let p=ix.reduce((s,i)=>s+x.w[i],0)/ix.length;if(gs!==null){let same=0,all=0;for(let e=0;e<data.eras.length;e++){same+=x.w[e*2+gs];all+=x.w[e*2]+x.w[e*2+1]}p*=.12+.88*(all?same/all:.5)**.9}return {...x,p}}).filter(x=>x.p>0)}
   function ranking(cs){return [...cs].sort((a,b)=>b.p-a.p||(a.n<b.n?-1:a.n>b.n?1:0))}
   function likelihood(c,q,a){if(!ortho.has(q))return c.f[q]===a?1:0;const d=c.o[q], k=questions[q][2].length;return d&&Object.keys(d).length?(1-softness)*(d[a]||0)+softness/k:1/k}
-  function apply(cs,q,a){if(a===null)return cs;if(!ortho.has(q)){if(!multi[q])return cs.filter(c=>c.f[q]===a);let best=Infinity,out=[],near=[];for(const c of cs){let x=c.f[q]^a,d=0;while(x){d++;x&=x-1}if(d<best){best=d;out=[]}if(d===best)out.push(c);if(d===0)near.push(c);else if(d===1)near.push({...c,p:c.p*.012})}return near.length?near:out}return cs.map(c=>({...c,p:c.p*likelihood(c,q,a)}))}
+  function apply(cs,q,a){if(a===null)return cs;if(!ortho.has(q)){if(!multi[q]){const matched=cs.filter(c=>c.f[q]===a);return matched.length?matched:cs;}let best=Infinity,out=[],near=[];for(const c of cs){let x=c.f[q]^a,d=0;while(x){d++;x&=x-1}if(d<best){best=d;out=[]}if(d===best)out.push(c);if(d===0)near.push(c);else if(d===1)near.push({...c,p:c.p*.025});else if(d===2)near.push({...c,p:c.p*.0003})}return near.length?near:out}return cs.map(c=>({...c,p:c.p*likelihood(c,q,a)}))}
   function choose(data,cs,used,method='balanced',limit=3){
     if(cs.length<2||used.length>=limit)return null;
     const sorted=ranking(cs),total=sorted.reduce((s,c)=>s+c.p,0);

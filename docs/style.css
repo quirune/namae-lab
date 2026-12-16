@@ -13,3 +13,5 @@ header a.wordmark,header a.quiet{text-decoration:none;display:block}
 .choose-next{margin-top:22px}
 .legal a{overflow-wrap:anywhere}
 .legal small{color:var(--muted)}
+.footer-link{border:0;background:none;padding:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:.2em}
+.quiet[aria-pressed=true],.footer-link[aria-pressed=true]{color:var(--accent)}
