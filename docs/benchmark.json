@@ -383,5 +383,149 @@
       "rareTop5": 0
     },
     "selected_scale": 2
+  },
+  "joint": {
+    "validation": {
+      "9|0|1|2|0.12|marginal": {
+        "total": 12014,
+        "top1": 799,
+        "top5": 2154,
+        "rareTotal": 2522,
+        "rareTop1": 3,
+        "rareTop5": 19
+      },
+      "9|0|1|2|0.12|joint": {
+        "total": 12014,
+        "top1": 791,
+        "top5": 2154,
+        "rareTotal": 2522,
+        "rareTop1": 3,
+        "rareTop5": 20
+      },
+      "12|0|1|2|0.12|joint": {
+        "total": 12014,
+        "top1": 940,
+        "top5": 2427,
+        "rareTotal": 2522,
+        "rareTop1": 9,
+        "rareTop5": 37
+      },
+      "12|0.4|1|2|0.12|joint": {
+        "total": 12014,
+        "top1": 750,
+        "top5": 2182,
+        "rareTotal": 2522,
+        "rareTop1": 1,
+        "rareTop5": 32
+      },
+      "12|0.4|0.8|2|0.12|joint": {
+        "total": 12014,
+        "top1": 836,
+        "top5": 2316,
+        "rareTotal": 2522,
+        "rareTop1": 4,
+        "rareTop5": 43
+      },
+      "12|0.4|1|2|0.07|joint": {
+        "total": 12014,
+        "top1": 853,
+        "top5": 2388,
+        "rareTotal": 2522,
+        "rareTop1": 5,
+        "rareTop5": 40
+      },
+      "12|0.4|1|4|0.12|joint": {
+        "total": 12014,
+        "top1": 793,
+        "top5": 2137,
+        "rareTotal": 2522,
+        "rareTop1": 1,
+        "rareTop5": 31
+      },
+      "12|0.4|1|1|0.12|joint": {
+        "total": 12014,
+        "top1": 722,
+        "top5": 2161,
+        "rareTotal": 2522,
+        "rareTop1": 1,
+        "rareTop5": 34
+      },
+      "12|0.4|0.8|2|0.07|joint": {
+        "total": 12014,
+        "top1": 871,
+        "top5": 2470,
+        "rareTotal": 2522,
+        "rareTop1": 9,
+        "rareTop5": 50
+      },
+      "12|0|0.8|2|0.07|joint": {
+        "total": 12014,
+        "top1": 969,
+        "top5": 2594,
+        "rareTotal": 2522,
+        "rareTop1": 12,
+        "rareTop5": 54
+      }
+    },
+    "caveat": "4 questions (birth-month absent) on the same existing split; 5 questions on monthly popular entries; meaning answers inferred from known spellings, no human response calibration. Validation used to choose parameters. No private rows in model.",
+    "selected": [
+      "12",
+      0,
+      0.8,
+      2,
+      0.07,
+      "joint"
+    ],
+    "sample1200": {
+      "total": 1200,
+      "top1": 101,
+      "top5": 258,
+      "rareTotal": 240,
+      "rareTop1": 1,
+      "rareTop5": 3
+    },
+    "holdout": {
+      "total": 3044,
+      "top1": 238,
+      "top5": 634,
+      "rareTotal": 643,
+      "rareTop1": 6,
+      "rareTop5": 16
+    },
+    "2025_popular": {
+      "total": 261,
+      "top1": 111,
+      "top5": 153,
+      "rareTotal": 11,
+      "rareTop1": 0,
+      "rareTop5": 0
+    },
+    "javascript_monthly": {
+      "old": {
+        "2025": {
+          "total": 261,
+          "top1": 72,
+          "top5": 144
+        },
+        "2026": {
+          "total": 239,
+          "top1": 67,
+          "top5": 121
+        }
+      },
+      "new": {
+        "2025": {
+          "total": 261,
+          "top1": 111,
+          "top5": 153
+        },
+        "2026": {
+          "total": 239,
+          "top1": 92,
+          "top5": 128
+        }
+      }
+    },
+    "fresh_2026_note": "Jan-Oct 2026 monthly top-written-name entries with single predominant reading: 239 unweighted entries; first evaluated after selection on validation corpus; not general population."
   }
 }

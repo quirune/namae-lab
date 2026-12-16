@@ -12,8 +12,8 @@ async function packed(key,manifest){
  return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
 }
 try{
- const manifest=await (await fetch('data/manifest.json?rev=semantic-20261216')).json();
- [data,orth,parts,bench]=await Promise.all([packed('model',manifest),packed('semantic',manifest),packed('seasonal',manifest),fetch('benchmark.json?rev=semantic-20261216').then(r=>r.json())]);prepared=E.prepare(data,orth,parts)
+ const manifest=await (await fetch('data/manifest.json?rev=joint-20261216')).json();
+ [data,orth,parts,bench]=await Promise.all([packed('model',manifest),packed('joint',manifest),packed('seasonal',manifest),fetch('benchmark.json?rev=joint-20261216').then(r=>r.json())]);prepared=E.prepare(data,orth,parts)
 }catch(err){app.replaceChildren(node('p','データを読み込めませんでした。最新のブラウザで再読み込みしてください。','wait'));btn(app,'もう一度読み込む','primary',()=>location.reload());return}
 let history=[],current=location.hash==='#about'?'info':location.hash==='#privacy'?'privacy':'intro',previous='intro',limit=5,run=0,feedback='',correct=false,correctName='',rejected=new Set(),drafts=new Map();
 const jump=()=>window.scrollTo({top:0,behavior:'auto'});
@@ -75,7 +75,7 @@ function info(){
  el.append(node('h1','このサイトについて'),node('p','生まれた年代・性別・出生月と、名前の表記や意味の傾向を使って読みを推理します。名前のひらがなを直接尋ねることはありません。'));
  el.append(node('h2','利用しているデータ'),node('p',fmt(data.names.length)+'種類の名前の読み。Wikidataの出生月が分かる記録を集計し、'+fmt(parts.audit.train)+'件の学習用集計観測から年代・性別・月の傾向を推定します。2004〜2018年の上位名調査（7,779件の集計）と、読み・表記辞書も使用します。'));
  el.append(node('h2','精度について'),node('p','出生月による傾向には世代差があります。Wikidataの記録は一般人口を代表せず、珍しい名前や近年の出生名の推定には限界があります。意味の分類は辞書に基づく近似です。'));
- if(bench.semantic){const b=bench.semantic['2025_popular'],h=bench.semantic.holdout;el.append(node('p','月別人気名の261件を使った5問の模擬評価では、1位 '+(100*b.top1/b.total).toFixed(1)+'%、5位以内 '+(100*b.top5/b.total).toFixed(1)+'%。人気上位の表記だけが対象です。別の出生名'+fmt(h.total)+'件では、出生月の記録がないため4問で評価し、1位 '+(100*h.top1/h.total).toFixed(1)+'%、5位以内 '+(100*h.top5/h.total).toFixed(1)+'%でした。実利用者での正答率は未計測です。'));}
+ if(bench.joint){const b=bench.joint.javascript_monthly.new['2026'],h=bench.joint.holdout;el.append(node('p','2026年1〜10月の月別人気名の表記'+fmt(b.total)+'件を使った5問の模擬評価では、1位 '+(100*b.top1/b.total).toFixed(1)+'%、5位以内 '+(100*b.top5/b.total).toFixed(1)+'%。人気上位名だけが対象です。別の出生名'+fmt(h.total)+'件では、出生月の記録がないため4問で評価し、1位 '+(100*h.top1/h.total).toFixed(1)+'%、5位以内 '+(100*h.top5/h.total).toFixed(1)+'%でした。実利用者での正答率は未計測です。'));}
  el.append(node('h2','プライバシー'),node('p','回答は端末内だけで処理し、保存・送信しません。'));
  app.append(el);
 }
